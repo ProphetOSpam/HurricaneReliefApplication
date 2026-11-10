@@ -7,5 +7,7 @@ public interface IQuery<T> {
     /**
      * Returns true if the given object matches this query
      */
-    public boolean matches(T obj);
+    public default boolean matches(T obj) {
+        return true;
+    }
 }

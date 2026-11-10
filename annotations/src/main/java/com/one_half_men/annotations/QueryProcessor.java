@@ -32,6 +32,7 @@ import com.one_half_men.annotations.strength.GenericStrength;
 import com.one_half_men.annotations.strength.ItemStrength;
 import com.one_half_men.annotations.strength.NumberStrength;
 import com.palantir.javapoet.AnnotationSpec;
+import com.palantir.javapoet.ClassName;
 import com.palantir.javapoet.FieldSpec;
 import com.palantir.javapoet.JavaFile;
 import com.palantir.javapoet.MethodSpec;
@@ -81,6 +82,7 @@ public class QueryProcessor extends AbstractProcessor {
      * @throws IOException
      */
     private void generateClass(Element element) throws IOException {
+
         Types typeUtils = processingEnv.getTypeUtils();
         Elements elementUtils = processingEnv.getElementUtils();
 

@@ -5,4 +5,5 @@ module com.one_half_men.annotations {
     requires lombok;
 
     exports com.one_half_men.annotations;
+    exports com.one_half_men.annotations.matchable;
 }
