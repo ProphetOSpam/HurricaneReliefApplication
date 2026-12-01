@@ -21,25 +21,23 @@ import javax.lang.model.element.ElementKind;
 import javax.lang.model.element.Modifier;
 import javax.lang.model.element.PackageElement;
 import javax.lang.model.element.TypeElement;
-import javax.lang.model.type.DeclaredType;
 import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.Elements;
 import javax.lang.model.util.Types;
 import javax.tools.Diagnostic;
 
 import com.google.auto.service.AutoService;
-import com.one_half_men.annotations.strength.GenericStrength;
-import com.one_half_men.annotations.strength.ItemStrength;
-import com.one_half_men.annotations.strength.NumberStrength;
 import com.palantir.javapoet.AnnotationSpec;
 import com.palantir.javapoet.ClassName;
 import com.palantir.javapoet.FieldSpec;
 import com.palantir.javapoet.JavaFile;
 import com.palantir.javapoet.MethodSpec;
 import com.palantir.javapoet.ParameterSpec;
+import com.palantir.javapoet.ParameterizedTypeName;
 import com.palantir.javapoet.TypeName;
 import com.palantir.javapoet.TypeSpec;
 
+import lombok.AllArgsConstructor;
 import lombok.Builder;
 
 @SupportedAnnotationTypes({ "com.one_half_men.annotations.*" })
@@ -104,9 +102,9 @@ public class QueryProcessor extends AbstractProcessor {
             StringBuilder averageCode = new StringBuilder();
             averageCode.append("double accum = 0;\n");
 
-            for (String fieldName : (Iterable<String>) fieldNames::iterator) {
-                averageCode.append(String.format("accum += %1$s;\n", fieldName));
-            }
+            fieldNames.forEach(field -> {
+                averageCode.append(String.format("accum += %1$s;\n", field));
+            });
 
             MethodSpec compare = MethodSpec.methodBuilder("compare")
                     .addModifiers(Modifier.PUBLIC)
@@ -116,110 +114,62 @@ public class QueryProcessor extends AbstractProcessor {
                             """)
                     .build();
 
+            Stream<FieldSpec> resultFields = element.getEnclosedElements().stream()
+                    .filter(e -> e.getKind() == ElementKind.FIELD)
+                    .map(field -> {
+                        return FieldSpec.builder(double.class, field.getSimpleName().toString(), Modifier.PUBLIC)
+                                .build();
+                    });
+
             resultClass = TypeSpec.classBuilder("Result")
                     .addModifiers(Modifier.PUBLIC, Modifier.STATIC)
+                    .addAnnotation(AllArgsConstructor.class)
                     .addFields((Iterable<FieldSpec>) resultFields::iterator)
                     .addMethod(compare)
                     .build();
-
-            note(resultClass.toString(), element);
         }
 
         TypeSpec queryClass;
         {
-            Stream<FieldSpec> queryFields = element.getEnclosedElements().stream()
-                    .filter(e -> e.getKind() == ElementKind.FIELD)
-                    .map(field -> {
-                        TypeMirror comparable = getTypeMirror(Number.class);
-
-                        if (typeUtils.isSubtype(field.asType(), comparable)) {
-                            return FieldSpec.builder(
-                                    TypeName.get(getGenericType(NumberStrength.class, field.asType())),
-                                    field.getSimpleName().toString(),
-                                    Modifier.PUBLIC)
-                                    .build();
-                        }
-
-                        @SuppressWarnings("unchecked")
-                        List<TypeMirror> typeArgs = (List<TypeMirror>) ((DeclaredType) field.asType())
-                                .getTypeArguments();
-
-                        if (typeArgs.size() == 1) {
-                            TypeMirror collection = typeUtils
-                                    .getDeclaredType(
-                                            (TypeElement) typeUtils.asElement(getTypeMirror(Collection.class)));
-
-                            if (typeUtils.isSubtype(field.asType(), collection)) {
-                                return FieldSpec.builder(
-                                        TypeName.get(getGenericType(Set.class,
-                                                getGenericType(ItemStrength.class, field.asType(), typeArgs.get(0)))),
-                                        field.getSimpleName().toString(),
-                                        Modifier.PUBLIC)
-                                        .build();
-                            }
-                        }
-
-                        return FieldSpec.builder(
-                                TypeName.get(getGenericType(GenericStrength.class, field.asType())),
-                                field.getSimpleName().toString(),
-                                Modifier.PUBLIC)
-                                .build();
-                    });
-            // Stream<FieldSpec> fields = element.getEnclosedElements().stream()
-            //         .filter(e -> e.getKind() == ElementKind.FIELD)
-            //         .map(field -> {
-            //             TypeName optionalFieldType = TypeName.get(typeUtils.getDeclaredType(
-            //                     elementUtils.getTypeElement(Optional.class.getCanonicalName()),
-            //                     field.asType()));
-            //
-            //             FieldSpec fieldSpec = FieldSpec
-            //                     .builder(optionalFieldType, field.getSimpleName().toString(), Modifier.PUBLIC)
-            //                     .addAnnotation(lombok.Builder.Default.class)
-            //                     .initializer("Optional.empty()")
-            //                     .build();
-            //
-            //             return fieldSpec;
-            //         });
-
             StringBuilder matchesCode = new StringBuilder();
-            // matchesCode.append(String.format("if (obj instanceof %s type) {\n", element.getSimpleName()));
-            // qFields.forEach(s -> {
-            //     char[] text = s.toCharArray();
-            //     text[0] = Character.toUpperCase(text[0]);
-            //     matchesCode.append(String.format(
-            //             "\tif (%1$s() && !%1$s.get().equals(type.get%2$s())) return false;\n",
-            //             s, new String(text)));
-            // });
-            //
-            // matchesCode.append("""
-            //             return true;
-            //         }
-            //
-            //         return false;
-            //         """);
 
-            matchesCode.append("return new Result(\n");
-            qFields
-            matchesCode.append
+            Stream<String> matchLines = fieldNames.stream().map(field -> {
+                char[] fieldGetter = field.toCharArray();
+                fieldGetter[0] = Character.toUpperCase(fieldGetter[0]);
+
+                return String.format("%s.matches(obj.get%s())", field, new String(fieldGetter));
+            });
+
+            matchesCode.append(String.format("return new Result(%s);", String.join(", ", matchLines.toList())));
 
             MethodSpec matches = MethodSpec.methodBuilder("matches")
                     .addModifiers(Modifier.PUBLIC)
-                    .returns(boolean.class)
+                    .returns(ClassName.get("", "Result"))
                     .addParameter(ParameterSpec.builder(TypeName.get(element.asType()), "obj").build())
                     .addCode(matchesCode.toString())
                     .build();
 
+            Stream<FieldSpec> queryFields = element.getEnclosedElements().stream()
+                    .filter(e -> e.getKind() == ElementKind.FIELD)
+                    .map(field -> {
+                        return FieldSpec.builder(TypeName.get(getGenericType(IQuery.class, field.asType())),
+                                field.getSimpleName().toString(), Modifier.PUBLIC).build();
+                    });
+
             queryClass = TypeSpec.classBuilder(queryClassName)
                     .addModifiers(Modifier.PUBLIC)
-                    .addFields((Iterable<FieldSpec>) fields::iterator)
+                    .addFields((Iterable<FieldSpec>) queryFields::iterator)
                     .addAnnotation(generated)
                     .addAnnotation(Builder.class)
-                    // .addType(resultClass)
-                    .addSuperinterface(typeUtils.getDeclaredType(
-                            elementUtils.getTypeElement(IQuery.class.getCanonicalName()), element.asType()))
+                    .addType(resultClass)
+                    .addSuperinterface(
+                            ParameterizedTypeName.get(ClassName.get(IQuery.class),
+                                    ClassName.get("", queryClassName + ".Result")))
                     .addMethod(matches)
                     .build();
         }
+
+        note(queryClass.toString(), element);
 
         JavaFile javaFile = JavaFile.builder(pkg.toString(), queryClass).build();
 

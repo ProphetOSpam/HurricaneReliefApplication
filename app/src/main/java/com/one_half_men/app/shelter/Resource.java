@@ -2,7 +2,7 @@ package com.one_half_men.app.shelter;
 
 import java.util.Set;
 
-import com.one_half_men.annotations.matchable.NumberMatch.Amount;
+import com.one_half_men.annotations.matchable.NumberQuery.Amount;
 import com.one_half_men.app.being.Species;
 
 import io.avaje.jsonb.Json;

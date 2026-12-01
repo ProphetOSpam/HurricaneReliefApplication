@@ -1,5 +1,6 @@
 package com.one_half_men.annotations.matchable;
 
+import com.one_half_men.annotations.IQuery;
 import com.one_half_men.annotations.TypeMap;
 
 import lombok.AllArgsConstructor;
@@ -16,19 +17,19 @@ import lombok.AllArgsConstructor;
 //         new Preferred<>(new GenericMatch<>(new MedicalStaff()))
 //     )))
 // ```
-public record TypeMapMatch<T>(TypeMap<T> map) implements Matchable<TypeMap<T>> {
+public record TypeMapQuery<T>(TypeMap<T> map) implements IQuery<TypeMap<T>> {
     @SuppressWarnings({ "rawtypes", "unchecked" })
     @Override
-    public double match(TypeMap<T> other) {
+    public double matches(TypeMap<T> other) {
         double accum = 0.0;
 
         for (T item : (Iterable<T>) map.stream()::iterator) {
             switch (item) {
                 case Item.Prefer prefer -> {
-                    accum += prefer.match(other);
+                    accum += prefer.matches(other);
                 }
                 case Item.Require require -> {
-                    double value = require.match(other);
+                    double value = require.matches(other);
                     if (value == 0.0) {
                         return 0.0;
                     }
@@ -44,15 +45,15 @@ public record TypeMapMatch<T>(TypeMap<T> map) implements Matchable<TypeMap<T>> {
         return accum /= map.size();
     }
 
-    public static sealed interface Item<T> extends Matchable<TypeMap<T>> {
+    public static sealed interface Item<T> extends IQuery<TypeMap<T>> {
         @AllArgsConstructor
         static sealed class Present<T> implements Item<T> {
-            Matchable<T> value;
+            IQuery<T> value;
 
             @Override
-            public double match(TypeMap<T> map) {
+            public double matches(TypeMap<T> map) {
                 for (T otherItem : (Iterable<T>) map.stream()::iterator) {
-                    double v = value.match(otherItem);
+                    double v = value.matches(otherItem);
 
                     if (v > 0.0) {
                         return v;
@@ -64,13 +65,13 @@ public record TypeMapMatch<T>(TypeMap<T> map) implements Matchable<TypeMap<T>> {
         }
 
         static sealed class Missing<T> extends Present<T> {
-            protected Missing(Matchable<T> value) {
+            protected Missing(IQuery<T> value) {
                 super(value);
             }
 
             @Override
-            public double match(TypeMap<T> map) {
-                return 1.0 - super.match(map);
+            public double matches(TypeMap<T> map) {
+                return 1.0 - super.matches(map);
             }
         }
 
@@ -78,22 +79,30 @@ public record TypeMapMatch<T>(TypeMap<T> map) implements Matchable<TypeMap<T>> {
         }
 
         public static final class Preferred<T> extends Present<T> implements Prefer<T> {
-            private Preferred(Matchable<T> value) {
+            private Preferred(IQuery<T> value) {
                 super(value);
             }
 
+            public static <T> Preferred<T> of(IQuery<T> value) {
+                return new Preferred<>(value);
+            }
+
             public static <T> Preferred<T> of(T value) {
-                return new Preferred<>(new EqualsMatch<>(value));
+                return new Preferred<>(new EqualsQuery<>(value));
             }
         }
 
         public static final class PreferMissing<T> extends Missing<T> implements Prefer<T> {
-            public PreferMissing(Matchable<T> value) {
+            public PreferMissing(IQuery<T> value) {
                 super(value);
             }
 
+            public static <T> PreferMissing<T> of(IQuery<T> value) {
+                return new PreferMissing<>(value);
+            }
+
             public static <T> PreferMissing<T> of(T value) {
-                return new PreferMissing<>(new EqualsMatch<>(value));
+                return new PreferMissing<>(new EqualsQuery<>(value));
             }
         }
 
@@ -101,22 +110,30 @@ public record TypeMapMatch<T>(TypeMap<T> map) implements Matchable<TypeMap<T>> {
         }
 
         public static final class Required<T> extends Present<T> implements Require<T> {
-            public Required(Matchable<T> value) {
+            public Required(IQuery<T> value) {
                 super(value);
             }
 
+            public static <T> Required<T> of(IQuery<T> value) {
+                return new Required<>(value);
+            }
+
             public static <T> Required<T> of(T value) {
-                return new Required<>(new EqualsMatch<>(value));
+                return new Required<>(new EqualsQuery<>(value));
             }
         }
 
         public static final class RequireMissing<T> extends Missing<T> implements Require<T> {
-            public RequireMissing(Matchable<T> value) {
+            public RequireMissing(IQuery<T> value) {
                 super(value);
             }
 
+            public static <T> RequireMissing<T> of(IQuery<T> value) {
+                return new RequireMissing<>(value);
+            }
+
             public static <T> RequireMissing<T> of(T value) {
-                return new RequireMissing<>(new EqualsMatch<>(value));
+                return new RequireMissing<>(new EqualsQuery<>(value));
             }
         }
     }
