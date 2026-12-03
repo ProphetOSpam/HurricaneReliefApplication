@@ -36,7 +36,7 @@ public class Login {
             APP.login(username.getText(), password.getText());
             System.out.println(APP.getLoggedInUser().get().getUsername());
         } catch (AccountLoginError e) {
-            loginError.setText(e.toString());
+            loginError.setText(e.toText());
             System.err.println(e);
             return;
         }
