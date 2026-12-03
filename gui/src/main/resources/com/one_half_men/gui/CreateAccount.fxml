@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import io.github.palexdev.materialfx.controls.MFXButton?>
+<?import io.github.palexdev.materialfx.controls.MFXPasswordField?>
+<?import io.github.palexdev.materialfx.controls.MFXTextField?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" prefHeight="917.0" prefWidth="412.0" spacing="20.0" xmlns="http://javafx.com/javafx/21.0.3-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.one_half_men.gui.page.CreateAccount">
+   <children>
+      <Label text="CreateAccount" />
+
+            <MFXTextField fx:id="username" floatMode="BORDER" floatingText="Username" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" />
+      <MFXPasswordField fx:id="password" floatMode="BORDER" floatingText="Password" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" />
+      <MFXPasswordField fx:id="confirmPassword" floatMode="BORDER" floatingText="Confirm Password" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" />
+      <Label fx:id="accountCreationError" layoutX="199.0" layoutY="354.0" />
+
+      <MFXButton buttonType="RAISED" onAction="#createAccount" text="Continue" />
+   </children>
+   <padding>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+   </padding>
+</VBox>

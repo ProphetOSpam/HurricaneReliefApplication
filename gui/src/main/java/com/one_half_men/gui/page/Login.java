@@ -46,13 +46,6 @@ public class Login {
 
     @FXML
     private void createAccount() {
-        try {
-            APP.createAccount(username.getText(), password.getText());
-        } catch (AccountCreationError e) {
-            System.err.println(e);
-            return;
-        }
-
-        System.out.println("Created the account");
+        App.setRoot("CreateAccount");
     }
 }
