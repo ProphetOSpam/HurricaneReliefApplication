@@ -47,57 +47,61 @@ public class ShelterDb extends Database<Shelter> {
     public static JsonType<BaseDatabase<Shelter>> type() {
         return JsonbInstance.instance.type(Types.newParameterizedType(BaseDatabase.class, Shelter.class));
     }
-
-    public Set<Key<Shelter>> search(ShelterQuery query) {
-        // SortedSet<Key<Shelter>> result = new TreeSet<Key<Shelter>>(
-        // (one, two) -> get(one).getLocation().distanceTo(query) >
-        // get(two).getLocation().distanceTo(query));
-
-        Function<Shelter, Double> drivingTime = shelter -> {
-            try {
-                return MapTools.getDrivingTime(query.location.get().coordinates(), shelter.getLocation().coordinates());
-            } catch (IOException | InterruptedException e) {
-                System.err.println(e);
-            }
-
-            return Double.MAX_VALUE;
-        };
-
-        SortedSet<Key<Shelter>> result = new TreeSet<Key<Shelter>>(
-                (one, two) -> (int) (drivingTime.apply(get(one)) - drivingTime.apply(get(two))));
-
-        for (Key<Shelter> key : base.entries.keySet()) {
-            Shelter shelter = base.entries.get(key);
-
-            if (query.matches(shelter)) {
-                result.add(key);
-                continue;
-            }
-
-            if (query.resources.isPresent()) {
-                boolean add = true;
-
-                for (Resource resource : query.resources.get()) {
-                    if (resource instanceof Resource.Capacity capacity) {
-                        if (capacity.remaining() <= ((Resource.Capacity) shelter.getResources().stream()
-                                .filter(res -> capacity.getClass() == res.getClass()).findFirst().get()).remaining()) {
-                            continue;
-                        }
-                    }
-
-                    if (shelter.getResources().contains(resource)) {
-                        continue;
-                    }
-
-                    add = false;
-                    break;
-                }
-
-                if (add) {
-                    result.add(key);
-                }
-            }
-        }
-        return result;
-    }
+    //
+    // public Set<Key<Shelter>> search(ShelterQuery query) {
+    // // SortedSet<Key<Shelter>> result = new TreeSet<Key<Shelter>>(
+    // // (one, two) -> get(one).getLocation().distanceTo(query) >
+    // // get(two).getLocation().distanceTo(query));
+    //
+    // Function<Shelter, Double> drivingTime = shelter -> {
+    // try {
+    // return MapTools.getDrivingTime(query.location.get().coordinates(),
+    // shelter.getLocation().coordinates());
+    // } catch (IOException | InterruptedException e) {
+    // System.err.println(e);
+    // }
+    //
+    // return Double.MAX_VALUE;
+    // };
+    //
+    // SortedSet<Key<Shelter>> result = new TreeSet<Key<Shelter>>(
+    // (one, two) -> (int) (drivingTime.apply(get(one)) -
+    // drivingTime.apply(get(two))));
+    //
+    // for (Key<Shelter> key : base.entries.keySet()) {
+    // Shelter shelter = base.entries.get(key);
+    //
+    // if (query.matches(shelter)) {
+    // result.add(key);
+    // continue;
+    // }
+    //
+    // if (query.resources.isPresent()) {
+    // boolean add = true;
+    //
+    // for (Resource resource : query.resources.get()) {
+    // if (resource instanceof Resource.Capacity capacity) {
+    // if (capacity.remaining() <= ((Resource.Capacity)
+    // shelter.getResources().stream()
+    // .filter(res -> capacity.getClass() ==
+    // res.getClass()).findFirst().get()).remaining()) {
+    // continue;
+    // }
+    // }
+    //
+    // if (shelter.getResources().contains(resource)) {
+    // continue;
+    // }
+    //
+    // add = false;
+    // break;
+    // }
+    //
+    // if (add) {
+    // result.add(key);
+    // }
+    // }
+    // }
+    // return result;
+    // }
 }

@@ -23,6 +23,14 @@ public class TypeMap<T> {
         return typemap;
     }
 
+    public static <T> TypeMap<T> of(Stream<T> objects) {
+        TypeMap<T> typemap = new TypeMap<>();
+
+        objects.forEach(typemap::putRaw);
+
+        return typemap;
+    }
+
     @SuppressWarnings("unchecked")
     public <S extends T> S get(Class<S> c) {
         return (S) map.get(c);

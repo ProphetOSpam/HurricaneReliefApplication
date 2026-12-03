@@ -6,6 +6,7 @@ import java.util.Optional;
 import java.util.Set;
 
 import com.one_half_men.annotations.Query;
+import com.one_half_men.annotations.TypeMap;
 import com.one_half_men.app.being.Being;
 import com.one_half_men.app.db.Key;
 import com.one_half_men.app.location.Location;
@@ -36,8 +37,8 @@ public class Request {
     private @Setter Location location;
     private @Setter String description;
     private @Builder.Default Set<Being> beings = new HashSet<>();
-    private @Builder.Default Set<Resource> requiredResources = new HashSet<>();
-    private @Builder.Default Set<Specialty> requiredSpecialties = new HashSet<>();
+    private @Builder.Default TypeMap<Resource> requiredResources = new HashSet<>();
+    private @Builder.Default TypeMap<Specialty> requiredSpecialties = new HashSet<>();
 
     /** @return If the user has permissions to edit this request */
     public boolean canEdit(Key<User> user) {

@@ -47,7 +47,7 @@ public abstract class Database<V> implements Searchable<V, IQuery<V>> {
         for (Key<V> key : base.entries.keySet()) {
             V obj = base.entries.get(key);
 
-            if (query.matches(obj)) {
+            if (query.matches(obj) > 0.0) {
                 result.add(key);
             }
         }

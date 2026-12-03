@@ -163,8 +163,8 @@ public class QueryProcessor extends AbstractProcessor {
                     .addAnnotation(Builder.class)
                     .addType(resultClass)
                     .addSuperinterface(
-                            ParameterizedTypeName.get(ClassName.get(IQuery.class),
-                                    ClassName.get("", queryClassName + ".Result")))
+                            getGenericType(IQuery.class, element.asType()))
+                    // ParameterizedTypeName.get(ClassName.get(IQuery.class), element.asType()))
                     .addMethod(matches)
                     .build();
         }

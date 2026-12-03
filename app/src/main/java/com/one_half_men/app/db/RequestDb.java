@@ -44,47 +44,51 @@ public class RequestDb extends Database<Request> {
         return JsonbInstance.instance.type(Types.newParameterizedType(BaseDatabase.class, Request.class));
     }
 
-    public Set<Key<Request>> search(RequestQuery query) {
-        Set<Key<Request>> result = new HashSet<Key<Request>>();
-
-        for (Key<Request> key : base.entries.keySet()) {
-            Request request = base.entries.get(key);
-
-            if (query.matches(request)) {
-                result.add(key);
-                continue;
-            }
-
-            if (query.requiredResources.isPresent()) {
-                boolean add = true;
-
-                for (Resource resource : query.requiredResources.get()) {
-                    if (resource instanceof Resource.Capacity capacity) {
-                        if (capacity.remaining() <= ((Resource.Capacity) request.getRequiredResources().stream()
-                                .filter(res -> capacity.getClass() == res.getClass()).findFirst().get()).remaining()) {
-                            continue;
-                        }
-                    }
-
-                    if (request.getRequiredResources().contains(resource)) {
-                        continue;
-                    }
-
-                    add = false;
-                    break;
-                }
-
-                if (add) {
-                    result.add(key);
-                }
-            }
-
-            if (query.requiredSpecialties.isPresent()) {
-                if (request.getRequiredSpecialties().containsAll(query.requiredSpecialties.get())) {
-                    result.add(key);
-                }
-            }
-        }
-        return result;
-    }
+    // public Set<Key<Request>> search(RequestQuery query) {
+    // Set<Key<Request>> result = new HashSet<Key<Request>>();
+    //
+    // for (Key<Request> key : base.entries.keySet()) {
+    // Request request = base.entries.get(key);
+    //
+    // if (query.matches(request)) {
+    // result.add(key);
+    // continue;
+    // }
+    //
+    // if (query.requiredResources.isPresent()) {
+    // boolean add = true;
+    //
+    // for (Resource resource : query.requiredResources.get()) {
+    // if (resource instanceof Resource.Capacity capacity) {
+    // if (capacity.remaining() <= ((Resource.Capacity)
+    // request.getRequiredResources().stream()
+    // .filter(res -> capacity.getClass() ==
+    // res.getClass()).findFirst().get()).remaining()) {
+    // continue;
+    // }
+    // }
+    //
+    // if (request.getRequiredResources().contains(resource)) {
+    // continue;
+    // }
+    //
+    // add = false;
+    // break;
+    // }
+    //
+    // if (add) {
+    // result.add(key);
+    // }
+    // }
+    //
+    // if (query.requiredSpecialties.isPresent()) {
+    // if
+    // (request.getRequiredSpecialties().containsAll(query.requiredSpecialties.get()))
+    // {
+    // result.add(key);
+    // }
+    // }
+    // }
+    // return result;
+    // }
 }

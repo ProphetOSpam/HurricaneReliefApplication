@@ -8,6 +8,7 @@ import java.util.Random;
 import java.util.Set;
 import java.util.function.Consumer;
 
+import com.one_half_men.annotations.matchable.EqualsQuery;
 import com.one_half_men.app.being.Being;
 import com.one_half_men.app.db.HurricaneDb;
 import com.one_half_men.app.db.Key;
@@ -78,7 +79,7 @@ public class HurricaneApplication {
     public Key<User> createAccount(String username, String password) throws AccountCreationError {
         boolean usernameTaken = userDb.search(
                 UserQuery.builder()
-                        .username(Optional.of(username))
+                        .username(new EqualsQuery<>(username))
                         .build())
                 .size() > 0;
 
@@ -102,7 +103,7 @@ public class HurricaneApplication {
     public Key<User> login(String username, String password) throws AccountLoginError {
         Set<Key<User>> results = userDb.search(
                 UserQuery.builder()
-                        .username(Optional.of(username))
+                        .username(new EqualsQuery<>(username))
                         .build());
 
         Optional<Key<User>> first = results.stream().findFirst();
