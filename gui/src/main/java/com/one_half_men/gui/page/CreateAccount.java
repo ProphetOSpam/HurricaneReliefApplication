@@ -37,6 +37,7 @@ public class CreateAccount {
     private void createAccount() {
         if (!password.getText().equals(confirmPassword.getText())) {
             accountCreationError.setText("Passwords do not match");
+            return;
         }
 
         try {
@@ -47,9 +48,7 @@ public class CreateAccount {
             return;
         }
 
-        accountCreationError.setText("");
-
-        // TODO: link to profile page
+        App.setRoot("Login");
 
         System.out.println("Created the account");
     }
