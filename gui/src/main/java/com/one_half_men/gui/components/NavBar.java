@@ -25,10 +25,10 @@ public class NavBar extends HBox {
     private MFXButton hurricanes;
 
     @FXML
-    private MFXButton shelters;
+    private MFXButton requests;
 
     @FXML
-    private MFXButton requests;
+    private MFXButton shelters;
 
     @FXML
     private void onHurricanesAction(ActionEvent event) {
@@ -36,12 +36,12 @@ public class NavBar extends HBox {
     }
 
     @FXML
-    private void onSheltersAction(ActionEvent event) {
-        System.out.println("Shelters Action");
+    private void onRequestsAction(ActionEvent event) {
+        System.out.println("Requests Action");
     }
 
     @FXML
-    private void onRequestsAction(ActionEvent event) {
-        System.out.println("Requests Action");
+    private void onSheltersAction(ActionEvent event) {
+        System.out.println("Shelters Action");
     }
 }

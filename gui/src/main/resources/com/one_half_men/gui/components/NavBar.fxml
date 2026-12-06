@@ -6,17 +6,17 @@
 
 <fx:root alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" type="javafx.scene.layout.HBox" xmlns="http://javafx.com/javafx/21.0.3-internal" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <MFXButton fx:id="hurricanes" contentDisplay="TOP" text="Hurricanes">
+      <MFXButton fx:id="hurricanes" onAction="#onHurricanesAction" contentDisplay="TOP" maxWidth="1.7976931348623157E308" text="Hurricanes" HBox.hgrow="SOMETIMES">
          <graphic>
             <FontIcon iconLiteral="mdi2w-weather-hurricane" iconSize="24" />
          </graphic>
       </MFXButton>
-      <MFXButton fx:id="hurricanes11" contentDisplay="TOP" layoutX="322.0" layoutY="24.0" text="Requests">
+      <MFXButton fx:id="requests" onAction="#onRequestsAction" contentDisplay="TOP" layoutX="322.0" layoutY="24.0" maxWidth="1.7976931348623157E308" text="Requests" HBox.hgrow="SOMETIMES">
          <graphic>
             <FontIcon iconLiteral="mdi2h-hand-back-right" iconSize="24" />
          </graphic>
       </MFXButton>
-      <MFXButton fx:id="hurricanes1" contentDisplay="TOP" layoutX="237.0" layoutY="24.0" text="Shelters">
+      <MFXButton fx:id="shelters" onAction="#onSheltersAction" contentDisplay="TOP" layoutX="237.0" layoutY="24.0" maxWidth="1.7976931348623157E308" text="Shelters" HBox.hgrow="SOMETIMES">
          <graphic>
             <FontIcon iconLiteral="mdi2h-home" iconSize="24" />
          </graphic>

@@ -1,9 +1,8 @@
 package com.one_half_men.gui.page;
 
-import com.one_half_men.gui.App;
 import com.one_half_men.app.error.AccountCreationError;
-import com.one_half_men.app.error.AccountLoginError;
 import com.one_half_men.app.hurricane_application.HurricaneApplication;
+import com.one_half_men.gui.App;
 
 import io.github.palexdev.materialfx.controls.MFXPasswordField;
 import io.github.palexdev.materialfx.controls.MFXTextField;
@@ -48,7 +47,7 @@ public class CreateAccount {
             return;
         }
 
-        App.setRoot("Login");
+        App.setRoot("page/Login");
 
         System.out.println("Created the account");
     }

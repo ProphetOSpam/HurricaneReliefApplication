@@ -7,9 +7,9 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.text.Font?>
 
-<View maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" xmlns="http://javafx.com/javafx/21.0.3-internal" xmlns:fx="http://javafx.com/fxml/1">
+<View maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="917.0" prefWidth="412.0" xmlns="http://javafx.com/javafx/21.0.3-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.one_half_men.gui.page.Feed">
    <center>
-      <Label text="Insert content here" textFill="#9f9f9f" BorderPane.alignment="CENTER">
+      <Label text="Insert content here" textFill="#9f9f9f" BorderPane.alignment="CENTER" fx:id="username">
          <font>
             <Font size="18.0" />
          </font>

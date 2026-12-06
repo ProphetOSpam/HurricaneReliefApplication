@@ -40,11 +40,11 @@ public class Login {
             return;
         }
 
-        App.setRoot("Feed");
+        App.setRoot("page/Feed");
     }
 
     @FXML
     private void createAccount() {
-        App.setRoot("CreateAccount");
+        App.setRoot("page/CreateAccount");
     }
 }

@@ -33,7 +33,7 @@ public class App extends Application {
                 .build()
                 .setGlobal();
 
-        scene = new Scene(loadFXML("Login"));
+        scene = new Scene(loadFXML("page/Login"));
         stage.setScene(scene);
         stage.setTitle("Hurricane Application");
         stage.show();
@@ -48,6 +48,10 @@ public class App extends Application {
 
     public static void setRoot(String fxml) {
         scene.setRoot(loadFXML(fxml));
+    }
+
+    public static void setRoot(Parent root) {
+        scene.setRoot(root);
     }
 
     private static Parent loadFXML(String fxml) {
