@@ -1,4 +1,5 @@
 open module com.one_half_men.gui {
+    requires javafx.base;
     requires javafx.controls;
     requires javafx.fxml;
     requires javafx.graphics;
@@ -17,4 +18,5 @@ open module com.one_half_men.gui {
     requires org.kordamp.ikonli.materialdesign2;
 
     exports com.one_half_men.gui;
+    exports com.one_half_men.gui.components;
 }
