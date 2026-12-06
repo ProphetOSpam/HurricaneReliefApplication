@@ -10,6 +10,11 @@ open module com.one_half_men.gui {
     requires com.one_half_men.app;
 
     requires MaterialFX;
+    requires com.gluonhq.charm.glisten;
+
+    requires org.kordamp.ikonli.core;
+    requires org.kordamp.ikonli.javafx;
+    requires org.kordamp.ikonli.materialdesign2;
 
     exports com.one_half_men.gui;
 }
