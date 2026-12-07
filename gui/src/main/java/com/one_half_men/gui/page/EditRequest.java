@@ -1,5 +1,7 @@
 package com.one_half_men.gui.page;
 
+import java.util.Set;
+
 import com.one_half_men.app.being.Being;
 import com.one_half_men.app.db.Key;
 import com.one_half_men.app.error.PermissionsError;
@@ -10,9 +12,8 @@ import com.one_half_men.app.shelter.Resource;
 import com.one_half_men.app.user.Specialty;
 import com.one_half_men.app.user.User;
 import com.one_half_men.gui.App;
-import com.one_half_men.gui.components.EditableListItem;
+import com.one_half_men.gui.components.ListItem;
 import com.one_half_men.gui.components.EditLocation;
-import com.one_half_men.gui.components.EditScreen;
 
 import javafx.fxml.FXML;
 import javafx.stage.Popup;
@@ -44,8 +45,7 @@ public class EditRequest extends VBox {
 
     @FXML
     private Button loc;
-
-    private Location currentLocation;
+    private Location location;
 
     @FXML
     private VBox peopleAndAnimals;
@@ -64,7 +64,7 @@ public class EditRequest extends VBox {
         loc.setText(request.getLocation().toText());
         {
             for (Being being : request.getBeings()) {
-                EditableListItem item = new EditableListItem();
+                ListItem<Being> item = ListItem.editable();
 
                 item.setName(being.toText());
 
@@ -73,14 +73,14 @@ public class EditRequest extends VBox {
         }
         {
             for (Resource resource : request.getRequiredResources()) {
-                EditableListItem item = new EditableListItem();
+                ListItem<Resource> item = ListItem.editable();
 
                 item.setName(resource.toString());
 
                 aidRequested.getChildren().add(item);
             }
             for (Specialty specialty : request.getRequiredSpecialties()) {
-                EditableListItem item = new EditableListItem();
+                ListItem<Specialty> item = ListItem.editable();
 
                 item.setName(specialty.toString());
 
@@ -89,9 +89,9 @@ public class EditRequest extends VBox {
         }
         {
             for (Key<User> key : request.getParticipants()) {
-                EditableListItem item = new EditableListItem();
+                ListItem<Key<User>> item = ListItem.deleteable();
 
-                item.setName(APP.getUser(key).getPerson().getName());
+                item.setName(APP.getUser(key).getUsername());
 
                 externalParticipants.getChildren().add(item);
             }
@@ -100,11 +100,11 @@ public class EditRequest extends VBox {
 
     @FXML
     public void onLocationPressed() {
-        EditLocation screen = new EditLocation(currentLocation) {
+        EditLocation screen = new EditLocation(location) {
             @FXML
             public void onClose() {
-                currentLocation = get();
-                loc.setText(currentLocation.toText());
+                location = get();
+                loc.setText(location.toText());
                 popup.getContent().removeFirst();
                 popup.hide();
             }
