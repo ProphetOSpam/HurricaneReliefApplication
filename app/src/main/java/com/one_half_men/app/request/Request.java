@@ -37,9 +37,9 @@ public class Request implements FeedModellable<Request> {
     private @Builder.Default Optional<CloseReason> closeReason = Optional.empty();
     private @Setter Location location;
     private @Setter String description;
-    private @Builder.Default Set<Being> beings = new HashSet<>();
-    private @Builder.Default Set<Resource> requiredResources = new HashSet<>();
-    private @Builder.Default Set<Specialty> requiredSpecialties = new HashSet<>();
+    private @Setter @Builder.Default Set<Being> beings = new HashSet<>();
+    private @Setter @Builder.Default Set<Resource> requiredResources = new HashSet<>();
+    private @Setter @Builder.Default Set<Specialty> requiredSpecialties = new HashSet<>();
 
     /** @return If the user has permissions to edit this request */
     public boolean canEdit(Key<User> user) {

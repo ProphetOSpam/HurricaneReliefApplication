@@ -126,6 +126,9 @@ public class EditRequest extends VBox {
     private void save() throws PermissionsError {
         APP.editRequest(request, request -> {
             request.setDescription(description.getText());
+            request.setLocation(location);
+            request.setRequiredResources(Set.of());
+            request.setRequiredSpecialties(Set.of());
 
             // TODO: not implement yet
             // .location()
