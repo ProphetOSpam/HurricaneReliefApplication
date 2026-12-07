@@ -1,13 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import io.github.palexdev.materialfx.controls.MFXButton?>
 <?import io.github.palexdev.materialfx.dialogs.MFXGenericDialog?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 <?import org.kordamp.ikonli.javafx.FontIcon?>
@@ -71,26 +75,32 @@
                   <DatePicker fx:id="dob" promptText="MM/DD/YYYY" />
                </children>
             </HBox>
-            <HBox layoutX="10.0" layoutY="96.0" maxWidth="1.7976931348623157E308" spacing="8.0">
+            <VBox spacing="8.0">
                <children>
-                  <Pane prefWidth="100.0">
+                  <GridPane maxWidth="1.7976931348623157E308">
+                    <columnConstraints>
+                      <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                      <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                    </columnConstraints>
+                    <rowConstraints>
+                      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    </rowConstraints>
                      <children>
-                        <Label text="Special Needs" />
-                     </children>
-                  </Pane>
-                  <VBox fx:id="specialNeeds" spacing="8.0">
-                     <children>
-                        <HBox>
+                        <Pane prefWidth="100.0">
                            <children>
-                              <TextField fx:id="countryCode1" promptText="Name" />
-                              <TextField fx:id="countryCode11" layoutX="10.0" layoutY="10.0" promptText="Description" />
+                              <Label text="Special Needs" />
                            </children>
-                        </HBox>
+                        </Pane>
+                        <MFXButton text="New" GridPane.columnIndex="1" GridPane.halignment="RIGHT">
+                           <graphic>
+                              <FontIcon iconLiteral="mdi2p-plus-circle" iconSize="24" onMousePressed="#onAddSpecialNeed" />
+                           </graphic>
+                        </MFXButton>
                      </children>
-                  </VBox>
-                  <FontIcon iconLiteral="mdi2p-plus-circle" iconSize="24" onMousePressed="#onAddSpecialNeed" />
+                  </GridPane>
+                  <VBox fx:id="specialNeeds" prefHeight="200.0" prefWidth="100.0" />
                </children>
-            </HBox>
+            </VBox>
          </children>
       </VBox>
    </center>

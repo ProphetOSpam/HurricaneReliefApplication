@@ -10,6 +10,7 @@ import com.one_half_men.app.being.SpecialNeed;
 import com.one_half_men.gui.App;
 
 import io.github.palexdev.materialfx.dialogs.MFXGenericDialog;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
@@ -57,35 +58,34 @@ public class EditPerson extends MFXGenericDialog {
         localNumber.setText(phoneNumber.getLocalNumber());
 
         specialNeeds.getChildren().clear();
-        List<SpecialNeed> needs = person.getSpecialNeeds();
-        for (SpecialNeed need : needs) {
-            HBox hbox = new HBox();
 
-            TextField name = new TextField();
-            name.setPromptText("Name");
-            name.setText(need.getName());
+        for (SpecialNeed need : person.getSpecialNeeds()) {
+            EditableListItem<SpecialNeed> item = new EditableListItem<>() {
+                @Override 
+                public void onEdit(ActionEvent event) {
+                }
 
-            TextField description = new TextField();
-            description.setPromptText("Description");
-            description.setText(need.getDescription());
+                @Override 
+                public void onDelete(ActionEvent event) {
+                    specialNeeds.getChildren().remove(this);
+                }
+            };
 
-            hbox.getChildren().add(name);
-            hbox.getChildren().add(description);
+            item.setInternal(need);
+            item.setName(need.getName());
 
-            specialNeeds.getChildren().add(hbox);
+            specialNeeds.getChildren().add(item);
         }
 
         dob.setDate(person.getBirthDate());
     }
-
-    public Person save() {
+    @SuppressWarnings("unchecked")
+	public Person save() {
         List<SpecialNeed> needs = new ArrayList<>();
 
-        for (HBox hbox : specialNeeds.getChildrenUnmodifiable().toArray(HBox[]::new)) {
-            TextField name = (TextField) hbox.getChildrenUnmodifiable().get(0);
-            TextField description = (TextField) hbox.getChildrenUnmodifiable().get(1);
-
-            needs.add(new SpecialNeed(name.getText(), description.getText()));
+        for (EditableListItem<SpecialNeed> item : specialNeeds.getChildrenUnmodifiable().toArray(EditableListItem[]::new)) {
+            SpecialNeed need = item.getInternal();
+            needs.add(new SpecialNeed(need.getName(), need.getDescription()));
         }
 
         return new Person(

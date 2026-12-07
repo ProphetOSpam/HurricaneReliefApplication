@@ -3,6 +3,7 @@ open module com.one_half_men.gui {
     requires javafx.controls;
     requires javafx.fxml;
     requires transitive javafx.graphics;
+    requires transitive java.desktop;
 
     requires lombok;
 
