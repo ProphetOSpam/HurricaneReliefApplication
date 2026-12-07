@@ -78,7 +78,12 @@ public class Request implements FeedModellable {
         return closeReason.isPresent();
     }
 
-	public FeedModel getFeedModel() {
-		return new FeedModel(description, () -> -1, requiredResources, requiredSpecialties);
-	}
+    @Override
+    public FeedModel getFeedModel() {
+        return FeedModel.builder()
+                .description(Optional.of(description))
+                .resources(Optional.of(requiredResources))
+                .specialties(Optional.of(requiredSpecialties))
+                .build();
+    }
 }

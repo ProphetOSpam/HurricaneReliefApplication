@@ -4,6 +4,7 @@ import java.util.Collection;
 import java.util.Set;
 
 import com.gluonhq.charm.glisten.mvc.View;
+import com.one_half_men.app.db.Key;
 import com.one_half_men.app.hurricane_application.HurricaneApplication;
 import com.one_half_men.app.models.FeedModellable;
 import com.one_half_men.app.request.Request;
@@ -41,13 +42,18 @@ public class Feed extends View {
                         .build()
         };
 
-        addToPane(Set.of(testRequests), mine);
-        addToPane(Set.of(testRequests), pub);
+        for (Request request : testRequests) {
+            addToPane(request, mine);
+            addToPane(request, pub);
+        }
+
+        // for (Key<Request> key : APP.getLoggedInUser().get().getOwnedRequests()) {
+        // Request request = APP.getRequest(key);
+        // addToPane(request, mine);
+        // }
     }
 
-    private void addToPane(Collection<FeedModellable> modellables, FlowPane pane) {
-        for (FeedModellable modellable : modellables) {
-            pane.getChildren().add(new FeedTile(modellable.getFeedModel()));
-        }
+    private void addToPane(FeedModellable modellable, FlowPane pane) {
+        pane.getChildren().add(new FeedTile(modellable.getFeedModel()));
     }
 }

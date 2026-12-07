@@ -15,6 +15,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.control.ContentDisplay;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 
 public class FeedTile extends VBox {
@@ -57,58 +58,69 @@ public class FeedTile extends VBox {
 
     @FXML
     public void initialize() {
-        description.setText(model.description());
-        distance.setText(String.format("%.1f mi away", model.distance().getAsDouble()));
+        if (model.description.isPresent()) {
+            if (model.isTitle) {
+                description.setFont(Font.font(22));
+            }
+
+            description.setText(model.description.get());
+        }
+
+        distance.setText(String.format("%.1f mi away", model.distance.getAsDouble()));
 
         var children = chips.getChildren();
 
-        for (Resource resource : model.resources()) {
-            String iconCode;
-            Optional<Integer> value = Optional.empty();
+        if (model.resources.isPresent()) {
+            for (Resource resource : model.resources.get()) {
+                String iconCode;
+                Optional<Integer> value = Optional.empty();
 
-            switch (resource) {
-                case Resource.HumanCapacity r -> {
-                    iconCode = "mdi2h-human";
-                    value = Optional.of(r.remaining());
+                switch (resource) {
+                    case Resource.HumanCapacity r -> {
+                        iconCode = "mdi2h-human";
+                        value = Optional.of(r.remaining());
+                    }
+
+                    case Resource.AnimalCapacity r -> {
+                        iconCode = "mdi2p-paw";
+                        value = Optional.of(r.remaining());
+                    }
+
+                    case Resource.MedicalStaff r -> {
+                        iconCode = "mdi2m-medical-bag";
+                    }
+
+                    case Resource.WheelchairAccessible r -> {
+                        iconCode = "mdi2w-wheelchair-accessibility";
+                    }
+
+                    default -> {
+                        continue;
+                    }
                 }
 
-                case Resource.AnimalCapacity r -> {
-                    iconCode = "mdi2p-paw";
-                    value = Optional.of(r.remaining());
-                }
-
-                case Resource.MedicalStaff r -> {
-                    iconCode = "mdi2m-medical-bag";
-                }
-
-                case Resource.WheelchairAccessible r -> {
-                    iconCode = "mdi2w-wheelchair-accessibility";
-                }
-
-                default -> {
-                    continue;
-                }
+                children.add(createButton(value.isPresent() ? String.valueOf(value.get()) : "", iconCode));
             }
-
-            children.add(createButton(value.isPresent() ? String.valueOf(value.get()) : "", iconCode));
         }
 
-        for (Specialty specialty : model.specialties()) {
-            String iconCode;
-            Optional<Integer> value = Optional.empty();
+        if (model.specialties.isPresent()) {
+            for (Specialty specialty : model.specialties.get()) {
+                String iconCode;
+                Optional<Integer> value = Optional.empty();
 
-            switch (specialty) {
-                case Specialty.Transportation s -> {
-                    iconCode = "mdi2c-car";
-                    value = Optional.of(s.getCapacity());
+                switch (specialty) {
+                    case Specialty.Transportation s -> {
+                        iconCode = "mdi2c-car";
+                        value = Optional.of(s.getCapacity());
+                    }
+
+                    default -> {
+                        continue;
+                    }
                 }
 
-                default -> {
-                    continue;
-                }
+                children.add(createButton(value.isPresent() ? String.valueOf(value.get()) : "", iconCode));
             }
-
-            children.add(createButton(value.isPresent() ? String.valueOf(value.get()) : "", iconCode));
         }
     }
 }

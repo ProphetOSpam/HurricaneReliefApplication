@@ -18,7 +18,7 @@
          </children>
       </Pane>
       <Text fx:id="distance" layoutX="26.0" layoutY="40.0" strokeType="OUTSIDE" strokeWidth="0.0" text="&lt;distance&gt;" />
-      <MFXScrollPane hbarPolicy="NEVER" pannable="true" vbarPolicy="NEVER" vmax="0.0">
+      <MFXScrollPane pannable="true" vbarPolicy="NEVER" vmax="0.0">
          <content>
             <HBox fx:id="chips" prefHeight="100.0" prefWidth="200.0" />
          </content>
