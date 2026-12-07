@@ -94,10 +94,10 @@ public class EditRequest extends VBox {
 
     @FXML
     public void onLocationPressed() {
-        EditScreen screen = new EditScreen(currentLocation) {
+        EditLocation screen = new EditLocation(currentLocation) {
             @FXML
             public void onClose() {
-                currentLocation = getLocation();
+                currentLocation = get();
                 loc.setText(currentLocation.toText());
                 popup.getContent().removeFirst();
                 popup.hide();
