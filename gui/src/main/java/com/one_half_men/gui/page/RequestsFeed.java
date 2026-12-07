@@ -3,16 +3,18 @@ package com.one_half_men.gui.page;
 import java.time.LocalDate;
 import java.util.Set;
 import java.util.List;
+import java.util.Optional;
 
-import com.one_half_men.app.being.Being;
 import com.one_half_men.app.being.Person;
 import com.one_half_men.app.being.PhoneNumber;
+import com.one_half_men.app.db.Key;
 import com.one_half_men.app.hurricane_application.HurricaneApplication;
-import com.one_half_men.app.location.Address;
 import com.one_half_men.app.location.Coordinates;
 import com.one_half_men.app.request.Request;
 import com.one_half_men.app.shelter.Resource;
 import com.one_half_men.app.user.Specialty;
+import com.one_half_men.app.user.User;
+import com.one_half_men.app.user.UserQuery;
 
 import javafx.fxml.FXML;
 
@@ -21,6 +23,8 @@ public class RequestsFeed extends Feed {
 
     @FXML
     public void initialize() {
+        Key<User> bebop = APP.searchUser(UserQuery.builder().username(Optional.of("bebop")).build()).iterator().next();
+
         Request[] requests = new Request[] {
                 Request.builder()
                         .description(
@@ -34,7 +38,7 @@ public class RequestsFeed extends Feed {
                                 new Resource.AnimalCapacity(1),
                                 new Resource.MedicalStaff()))
                         .requiredSpecialties(Set.of(new Specialty.Transportation(2, Set.of())))
-                        .participants(Set.of())
+                        .participants(Set.of(bebop))
                         .build(),
 
                 Request.builder()
