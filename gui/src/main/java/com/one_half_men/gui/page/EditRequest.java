@@ -2,6 +2,7 @@ package com.one_half_men.gui.page;
 
 import com.one_half_men.app.being.Being;
 import com.one_half_men.app.db.Key;
+import com.one_half_men.app.error.PermissionsError;
 import com.one_half_men.app.hurricane_application.HurricaneApplication;
 import com.one_half_men.app.location.Location;
 import com.one_half_men.app.request.Request;
@@ -11,6 +12,7 @@ import com.one_half_men.app.user.User;
 import com.one_half_men.gui.App;
 import com.one_half_men.gui.components.EditableListItem;
 import com.one_half_men.gui.components.EditLocation;
+import com.one_half_men.gui.components.EditScreen;
 
 import javafx.fxml.FXML;
 import javafx.stage.Popup;
@@ -92,7 +94,7 @@ public class EditRequest extends VBox {
 
     @FXML
     public void onLocationPressed() {
-        EditLocation editLocation = new EditLocation(currentLocation) {
+        EditScreen screen = new EditScreen(currentLocation) {
             @FXML
             public void onClose() {
                 currentLocation = getLocation();
@@ -102,20 +104,21 @@ public class EditRequest extends VBox {
             }
         };
 
-        popup.getContent().add(editLocation);
+        popup.getContent().add(screen);
 
         popup.show(getScene().getWindow());
     }
 
-    private void save() {
-        APP.createRequest(Request.builder()
-                .description(description.getText())
-                .location(currentLocation)
-                // TODO: not implement yet
-                // .beings()
-                // .requiredResources()
-                // .requiredSpecialties()
-                // .participants(participants)
-                .build());
+    private void save() throws PermissionsError {
+        APP.editRequest(request, request -> {
+            request.setDescription(description.getText());
+
+            // TODO: not implement yet
+            // .location()
+            // .beings()
+            // .requiredResources()
+            // .requiredSpecialties()
+            // .participants(participants)
+        });
     }
 }

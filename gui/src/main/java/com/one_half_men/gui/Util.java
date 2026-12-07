@@ -30,12 +30,12 @@ public class Util {
     }
 
     public static void disableNode(Node node) {
-        node.setVisible(false);
         node.setManaged(false);
+        node.setVisible(false);
     }
 
     public static void enableNode(Node node) {
-        node.setVisible(true);
         node.setManaged(true);
+        node.setVisible(true);
     }
 }
