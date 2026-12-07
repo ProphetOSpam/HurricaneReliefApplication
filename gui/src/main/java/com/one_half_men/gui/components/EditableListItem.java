@@ -44,10 +44,10 @@ public class EditableListItem<T> extends HBox {
     }
 
     @FXML
-    public void onEdit(ActionEvent event) {
+    public void onEdit() {
     }
 
     @FXML
-    public void onDelete(ActionEvent event) {
+    public void onDelete() {
     }
 }
