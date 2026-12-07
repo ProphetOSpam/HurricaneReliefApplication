@@ -7,19 +7,22 @@ import com.one_half_men.app.request.Request;
 import com.one_half_men.app.shelter.Resource;
 import com.one_half_men.app.user.Specialty;
 import com.one_half_men.app.user.User;
+import com.one_half_men.gui.App;
 import com.one_half_men.gui.components.EditableListItem;
 
 import javafx.fxml.FXML;
 import javafx.scene.layout.VBox;
 import javafx.scene.control.TextArea;
 
-public class EditRequest {
+public class EditRequest extends VBox {
     private static final HurricaneApplication APP = HurricaneApplication.getInstance();
 
     private final Request request;
 
     public EditRequest(Request request) {
         this.request = request;
+
+        App.basicLoader(this, getClass().getResource("EditRequest.fxml"));
     }
 
     @FXML

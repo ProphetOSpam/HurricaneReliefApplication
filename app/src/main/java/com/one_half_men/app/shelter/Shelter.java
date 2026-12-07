@@ -24,18 +24,19 @@ import lombok.ToString;
 @Builder
 @Getter
 @Query
-public class Shelter implements FeedModellable {
+public class Shelter implements FeedModellable<Shelter> {
     private @Setter Key<User> owner;
     private @Setter String name;
     private @Setter Location location;
     private @Builder.Default Set<Resource> resources = new HashSet<>();
 
     @Override
-    public FeedModel getFeedModel() {
-        return FeedModel.builder()
+    public FeedModel<Shelter> getFeedModel() {
+        return FeedModel.<Shelter>builder()
                 .isTitle(true)
                 .description(Optional.of(name))
                 .resources(Optional.of(resources))
+                .modelled(this)
                 .build();
     }
 }

@@ -28,7 +28,7 @@ import lombok.ToString;
 @ToString
 @AllArgsConstructor
 @Builder
-public class Request implements FeedModellable {
+public class Request implements FeedModellable<Request> {
     private @Setter Key<User> author;
     private @Setter @Builder.Default Optional<Key<User>> owner = Optional.empty();
     private @Builder.Default Boolean proxy = false;
@@ -79,11 +79,12 @@ public class Request implements FeedModellable {
     }
 
     @Override
-    public FeedModel getFeedModel() {
-        return FeedModel.builder()
+    public FeedModel<Request> getFeedModel() {
+        return FeedModel.<Request>builder()
                 .description(Optional.of(description))
                 .resources(Optional.of(requiredResources))
                 .specialties(Optional.of(requiredSpecialties))
+                .modelled(this)
                 .build();
     }
 }

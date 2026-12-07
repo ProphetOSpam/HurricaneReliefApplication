@@ -8,9 +8,10 @@ import com.one_half_men.app.shelter.Resource;
 import com.one_half_men.app.user.Specialty;
 
 import lombok.Builder;
+import lombok.NonNull;
 
 @Builder
-public class FeedModel {
+public class FeedModel<T> {
     @Builder.Default
     public boolean isTitle = false;
 
@@ -21,8 +22,11 @@ public class FeedModel {
     public DoubleSupplier distance = () -> -1;
 
     @Builder.Default
-    public Optional<Set<Resource>> resources = Optional.empty();;
+    public Optional<Set<Resource>> resources = Optional.empty();
 
     @Builder.Default
-    public Optional<Set<Specialty>> specialties = Optional.empty();;
+    public Optional<Set<Specialty>> specialties = Optional.empty();
+
+    @NonNull
+    public T modelled;
 }

@@ -21,7 +21,7 @@ public class Feed extends View {
     @FXML
     protected FlowPane pub;
 
-    protected void addToPane(FeedModellable modellable, FlowPane pane) {
-        pane.getChildren().add(new FeedTile(modellable.getFeedModel()));
+    protected <T> void addToPane(FeedModellable<T> modellable, FlowPane pane) {
+        pane.getChildren().add(new FeedTile<T>(modellable.getFeedModel()));
     }
 }
