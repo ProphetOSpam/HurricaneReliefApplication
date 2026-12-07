@@ -3,6 +3,7 @@ package com.one_half_men.gui.components;
 import static com.one_half_men.gui.Util.disableNode;
 import static com.one_half_men.gui.Util.enableNode;
 
+import java.net.URL;
 import java.util.Optional;
 
 import com.one_half_men.app.location.Address;
@@ -19,6 +20,8 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 
 public class EditLocation extends MFXGenericDialog {
+    protected static URL loadLocation = EditLocation.class.getResource("EditLocation.fxml");
+
     @FXML
     private Button coordinatesButton;
     @FXML
@@ -64,7 +67,7 @@ public class EditLocation extends MFXGenericDialog {
     }
 
     public EditLocation(Location location) {
-        App.basicLoader(this, getClass().getResource("EditLocation.fxml"));
+        App.basicLoader(this, loadLocation);
 
         switch (location) {
             case Coordinates coordinates -> {

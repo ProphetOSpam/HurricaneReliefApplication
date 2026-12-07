@@ -37,10 +37,10 @@
                      <children>
                         <Pane prefWidth="100.0">
                            <children>
-                              <Label text="Lattitude" />
+                              <Label text="Latitude" />
                            </children>
                         </Pane>
-                        <TextField fx:id="lattitude" promptText="Lattitude" />
+                        <TextField fx:id="latitude" promptText="Latitude" />
                      </children>
                   </HBox>
                   <HBox maxWidth="1.7976931348623157E308" spacing="8.0">
@@ -94,7 +94,7 @@
                               <Label text="Zip Code" />
                            </children>
                         </Pane>
-                        <TextField fx:id="zipCode" promptText="Longitude" text="Zip Code" />
+                        <TextField fx:id="zipCode" promptText="Zip Code" />
                      </children>
                   </HBox>
                </children>

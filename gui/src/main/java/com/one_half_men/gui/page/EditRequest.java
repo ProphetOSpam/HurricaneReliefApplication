@@ -92,7 +92,17 @@ public class EditRequest extends VBox {
 
     @FXML
     public void onLocationPressed() {
-        popup.getContent().add(new EditLocation(currentLocation));
+        EditLocation editLocation = new EditLocation(currentLocation) {
+            @FXML
+            public void onClose() {
+                currentLocation = getLocation();
+                loc.setText(currentLocation.toText());
+                popup.getContent().removeFirst();
+                popup.hide();
+            }
+        };
+
+        popup.getContent().add(editLocation);
 
         popup.show(getScene().getWindow());
     }
@@ -100,8 +110,8 @@ public class EditRequest extends VBox {
     private void save() {
         APP.createRequest(Request.builder()
                 .description(description.getText())
+                .location(currentLocation)
                 // TODO: not implement yet
-                // .location()
                 // .beings()
                 // .requiredResources()
                 // .requiredSpecialties()
