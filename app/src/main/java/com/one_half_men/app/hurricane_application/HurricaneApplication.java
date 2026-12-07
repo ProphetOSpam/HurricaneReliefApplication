@@ -32,6 +32,7 @@ import com.one_half_men.app.user.User;
 import com.one_half_men.app.user.UserQuery;
 
 import lombok.Getter;
+import lombok.Setter;
 
 public class HurricaneApplication {
     public static final Random RANDOM = new SecureRandom();
@@ -45,6 +46,9 @@ public class HurricaneApplication {
     private RequestDb requestDb;
     private ShelterDb shelterDb;
     private HurricaneDb hurricaneDb;
+
+    private @Getter @Setter Request selectedRequest;
+    private @Getter @Setter Shelter selectedShelter;
 
     public static HurricaneApplication getInstance() {
         return INSTANCE;

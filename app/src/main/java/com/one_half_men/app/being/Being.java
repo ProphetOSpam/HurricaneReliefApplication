@@ -22,4 +22,8 @@ public abstract class Being implements ToText {
     protected String lastName;
     protected LocalDate birthDate;
     protected @Setter List<SpecialNeed> specialNeeds;
+
+    public String getName() {
+        return firstName + lastName;
+    }
 }

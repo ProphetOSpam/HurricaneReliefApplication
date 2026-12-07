@@ -12,6 +12,7 @@ open module com.one_half_men.app {
     requires io.avaje.json.node;
 
     exports com.one_half_men.app;
+    exports com.one_half_men.app.being;
     exports com.one_half_men.app.db;
     exports com.one_half_men.app.distance;
     exports com.one_half_men.app.error;

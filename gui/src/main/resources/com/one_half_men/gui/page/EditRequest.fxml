@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Line?>
+
+<VBox prefHeight="917.0" prefWidth="412.0" spacing="20.0" xmlns="http://javafx.com/javafx/21.0.3-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.one_half_men.gui.page.EditRequest">
+   <children>
+      <VBox spacing="20.0">
+         <children>
+            <VBox>
+               <children>
+                  <Label text="Description" />
+                  <TextArea id="description" prefHeight="200.0" prefWidth="200.0" wrapText="true" />
+               </children>
+            </VBox>
+            <Line endX="372.0" strokeWidth="0.2" />
+            <VBox>
+               <children>
+                  <Label text="Location" />
+                  <TextArea id="amogus" editable="false" prefHeight="10.0" wrapText="true" />
+               </children>
+            </VBox>
+            <Line endX="372.0" strokeWidth="0.2" />
+            <VBox>
+               <children>
+                  <Label text="People &amp; Animals" />
+                  <VBox id="peopleAndAnimals" prefHeight="200.0" prefWidth="100.0" />
+               </children>
+            </VBox>
+            <Line endX="372.0" strokeWidth="0.2" />
+            <VBox>
+               <children>
+                  <Label text="Aid Requested" />
+                  <VBox id="aidRequested" prefHeight="200.0" prefWidth="100.0" />
+               </children>
+            </VBox>
+            <Line endX="372.0" strokeWidth="0.2" />
+            <VBox>
+               <children>
+                  <Label text="External Participants" />
+                  <VBox id="externalParticipants" prefHeight="200.0" prefWidth="100.0" />
+               </children>
+            </VBox>
+            <Line endX="372.0" strokeWidth="0.2" />
+         </children>
+      </VBox>
+   </children>
+   <padding>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+   </padding>
+</VBox>

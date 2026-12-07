@@ -5,6 +5,8 @@ import com.one_half_men.app.models.FeedModellable;
 import com.one_half_men.gui.App;
 import com.one_half_men.gui.components.FeedTile;
 
+import io.github.palexdev.materialfx.controls.MFXTextField;
+
 import javafx.fxml.FXML;
 import javafx.scene.layout.FlowPane;
 
