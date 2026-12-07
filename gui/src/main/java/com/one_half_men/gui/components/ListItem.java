@@ -1,5 +1,7 @@
 package com.one_half_men.gui.components;
 
+import java.util.function.Function;
+
 import org.kordamp.ikonli.javafx.FontIcon;
 
 import com.one_half_men.gui.App;
@@ -10,28 +12,27 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
 import lombok.Getter;
-import lombok.Setter;
 
 public class ListItem<T> extends GridPane {
+    private Function<T, String> toString;
+
     public ListItem() {
-        App.basicLoader(this, getClass().getResource("ListItem.fxml"));
+        App.basicLoader(this, ListItem.class.getResource("ListItem.fxml"));
     }
 
-    public static <T> ListItem<T> editable() {
-        return new ListItem<>();
+    public ListItem(T internal, Function<T, String> toString) {
+        this();
+        this.toString = toString;
+        setInternal(internal);
     }
 
-    public static <T> ListItem<T> deleteable() {
-        ListItem<T> item = new ListItem<>();
-        Util.disableNode(item.edit);
-        return item;
+    public void makeDeleteOnly() {
+        Util.disableNode(edit);
     }
 
-    public static <T> ListItem<T> immutable() {
-        ListItem<T> item = new ListItem<>();
-        Util.disableNode(item.edit);
-        Util.disableNode(item.delete);
-        return item;
+    public void makeImmutable() {
+        Util.disableNode(edit);
+        Util.disableNode(delete);
     }
 
     @FXML
@@ -46,18 +47,11 @@ public class ListItem<T> extends GridPane {
     @FXML
     protected MFXButton edit;
 
-    protected @Getter @Setter T internal;
+    protected @Getter T internal;
 
-    public String getName() {
-        return name.getText();
-    }
-
-    public void setName(String str) {
-        name.setText(str);
-    }
-
-    public String getPromptText() {
-        return name.getText();
+    public void setInternal(T internal) {
+        this.internal = internal;
+        name.setText(toString.apply(internal));
     }
 
     @FXML
