@@ -21,7 +21,7 @@
             <VBox>
                <children>
                   <Label text="Location" />
-                  <Button fx:id="loc" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="(0, 0)" />
+                  <Button fx:id="loc" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onLocationPressed" text="(0, 0)" />
                </children>
             </VBox>
             <Line endX="372.0" strokeWidth="0.2" />

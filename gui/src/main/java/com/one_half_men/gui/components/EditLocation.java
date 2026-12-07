@@ -5,7 +5,6 @@ import static com.one_half_men.gui.Util.enableNode;
 
 import java.util.Optional;
 
-import com.gluonhq.charm.glisten.control.TextField;
 import com.one_half_men.app.location.Address;
 import com.one_half_men.app.location.Coordinates;
 import com.one_half_men.app.location.Location;
@@ -16,6 +15,7 @@ import com.one_half_men.gui.App;
 import io.github.palexdev.materialfx.dialogs.MFXGenericDialog;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 
 public class EditLocation extends MFXGenericDialog {
@@ -42,6 +42,9 @@ public class EditLocation extends MFXGenericDialog {
     @FXML
     private TextField zipCode;
 
+    @FXML
+    private Button close;
+
     private void switchToAddress() {
         enableNode(coordinatesButton);
         enableNode(addressFields);
@@ -60,14 +63,8 @@ public class EditLocation extends MFXGenericDialog {
         return addressFields.isVisible();
     }
 
-    public EditLocation() {
-        App.basicLoader(this, getClass().getResource("EditPerson.fxml"));
-
-        switchToCoordinates();
-    }
-
     public EditLocation(Location location) {
-        App.basicLoader(this, getClass().getResource("EditPerson.fxml"));
+        App.basicLoader(this, getClass().getResource("EditLocation.fxml"));
 
         switch (location) {
             case Coordinates coordinates -> {
@@ -78,7 +75,8 @@ public class EditLocation extends MFXGenericDialog {
                 loadAddress(address);
                 switchToAddress();
             }
-            default -> {
+            case null, default -> {
+                switchToCoordinates();
             }
         }
     }
@@ -117,5 +115,9 @@ public class EditLocation extends MFXGenericDialog {
         } else {
             return new Coordinates(Double.valueOf(latitude.getText()), Double.valueOf(longitude.getText()));
         }
+    }
+
+    @FXML
+    public void onClose() {
     }
 }

@@ -3,14 +3,17 @@ package com.one_half_men.gui.page;
 import com.one_half_men.app.being.Being;
 import com.one_half_men.app.db.Key;
 import com.one_half_men.app.hurricane_application.HurricaneApplication;
+import com.one_half_men.app.location.Location;
 import com.one_half_men.app.request.Request;
 import com.one_half_men.app.shelter.Resource;
 import com.one_half_men.app.user.Specialty;
 import com.one_half_men.app.user.User;
 import com.one_half_men.gui.App;
 import com.one_half_men.gui.components.EditableListItem;
+import com.one_half_men.gui.components.EditLocation;
 
 import javafx.fxml.FXML;
+import javafx.stage.Popup;
 import javafx.scene.layout.VBox;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextArea;
@@ -20,8 +23,12 @@ public class EditRequest extends VBox {
 
     private final Request request;
 
+    private final Popup popup = new Popup();
+
     public EditRequest(Request request) {
         this.request = request;
+        popup.setX(0);
+        popup.setY(0);
 
         App.basicLoader(this, getClass().getResource("EditRequest.fxml"));
     }
@@ -31,6 +38,8 @@ public class EditRequest extends VBox {
 
     @FXML
     private Button loc;
+
+    private Location currentLocation;
 
     @FXML
     private VBox peopleAndAnimals;
@@ -82,8 +91,10 @@ public class EditRequest extends VBox {
     }
 
     @FXML
-    public void onLocationPresed() {
+    public void onLocationPressed() {
+        popup.getContent().add(new EditLocation(currentLocation));
 
+        popup.show(getScene().getWindow());
     }
 
     private void save() {
