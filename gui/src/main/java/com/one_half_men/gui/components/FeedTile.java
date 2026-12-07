@@ -42,7 +42,7 @@ public class FeedTile extends VBox {
         MFXButton button = new MFXButton();
         button.setText(text);
         button.setGraphic(icon);
-        button.setContentDisplay(ContentDisplay.LEFT);
+        button.setContentDisplay(ContentDisplay.RIGHT);
 
         return button;
     }
