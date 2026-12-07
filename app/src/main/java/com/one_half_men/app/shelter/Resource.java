@@ -1,7 +1,9 @@
 package com.one_half_men.app.shelter;
 
 import java.util.Set;
+import java.util.stream.Collectors;
 
+import com.one_half_men.app.ToText;
 import com.one_half_men.app.being.Species;
 
 import io.avaje.jsonb.Json;
@@ -15,11 +17,16 @@ import lombok.NonNull;
 @Json.SubType(type = Resource.MedicalStaff.class)
 @Json.SubType(type = Resource.WheelchairAccessible.class)
 @Json.SubType(type = Resource.Custom.class)
-public sealed interface Resource {
+public sealed interface Resource extends ToText {
     @Data
     public static final class AllowedPets implements Resource {
         @NonNull
         Set<Species> pets;
+
+        @Override
+        public String toText() {
+            return pets.stream().map(species -> species.getValue()).collect(Collectors.joining());
+        }
     }
 
     public static interface Capacity {
@@ -60,6 +67,11 @@ public sealed interface Resource {
         public int remaining() {
             return max - current;
         }
+
+        @Override
+        public String toText() {
+            return String.format("Animal capacity: %d", current);
+        }
     }
 
     @Data
@@ -86,19 +98,37 @@ public sealed interface Resource {
         public int remaining() {
             return max - current;
         }
+
+        @Override
+        public String toText() {
+            return String.format("Human capacity: %d", current);
+        }
     }
 
     @Data
     public static final class MedicalStaff implements Resource {
+        @Override
+        public String toText() {
+            return String.valueOf("Medical Staff");
+        }
     }
 
     @Data
     public static final class WheelchairAccessible implements Resource {
+        @Override
+        public String toText() {
+            return String.valueOf("Wheelchair Accessible");
+        }
     }
 
     @Data
     public static final class Custom implements Resource {
         @NonNull
         String value;
+
+        @Override
+        public String toText() {
+            return value;
+        }
     }
 }
