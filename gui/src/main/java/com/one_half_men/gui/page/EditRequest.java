@@ -16,31 +16,19 @@ import com.one_half_men.gui.components.EditLocation;
 import com.one_half_men.gui.components.EditBeing;
 
 import javafx.fxml.FXML;
-import javafx.stage.Popup;
 import javafx.scene.layout.VBox;
-import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextArea;
 
 // Probably needs abstraction, as editShelter is very similar
-public class EditRequest extends VBox {
+public class EditRequest extends EditPage {
     private static final HurricaneApplication APP = HurricaneApplication.getInstance();
 
     private final Request request;
 
-    private final Popup popup = new Popup();
-
-    private void popup(Node node) {
-        popup.getContent().add(node);
-
-        popup.show(getScene().getWindow());
-    }
-
     public EditRequest(Request request) {
         this.request = request;
-        popup.setX(0);
-        popup.setY(0);
 
         App.basicLoader(this, getClass().getResource("EditRequest.fxml"));
     }
@@ -70,69 +58,17 @@ public class EditRequest extends VBox {
 
         description.setText(request.getDescription());
         loc.setText(request.getLocation().toText());
-        {
-            for (Being being : request.getBeings()) {
-                ListItem<Being> item = new ListItem<Being>(being, Being::toText) {
-                    @Override
-                    @FXML
-                    public void onEdit() {
-                        // This is stupid
-                        ListItem<Being> item = this;
-                        System.out.println(getInternal().toText());
 
-                        popup(new EditBeing(getInternal()) {
-                            @FXML
-                            public void onClose() {
-                                item.setInternal(get());
-                                popup.getContent().removeFirst();
-                                popup.hide();
-                            }
-                        });
-                    }
-                };
-
-                peopleAndAnimals.getChildren().add(item);
-            }
+        for (Being being : request.getBeings()) {
+            makeListItem(being, peopleAndAnimals);
         }
-        {
-            for (Resource resource : request.getRequiredResources()) {
-                ListItem<Resource> item = new ListItem<Resource>(resource, Resource::toText) {
-                    @Override
-                    @FXML
-                    public void onEdit() {
-                        // This is stupid
-                        ListItem<Resource> item = this;
-                        System.out.println(getInternal().toText());
 
-                        // popup(new EditAid(getInternal()) {
-                        // @FXML
-                        // public void onClose() {
-                        // item.setInternal(get());
-                        // popup.getContent().removeFirst();
-                        // popup.hide();
-                        // }
-                        // });
-                    }
-                };
-
-                aidRequested.getChildren().add(item);
-            }
-            // for (Specialty specialty : request.getRequiredSpecialties()) {
-            // ListItem<Specialty> item = ListItem.editable();
-            //
-            // aidRequested.getChildren().add(item);
-            // }
-
+        for (Resource resource : request.getRequiredResources()) {
+            makeListItem(resource, aidRequested);
         }
-        {
-            for (Key<User> key : request.getParticipants()) {
-                User user = APP.getUser(key);
-                ListItem<Key<User>> item = new ListItem<Key<User>>(key, u -> user.getUsername());
 
-                item.makeDeleteOnly();
-
-                externalParticipants.getChildren().add(item);
-            }
+        for (Key<User> key : request.getParticipants()) {
+            makeListItem(key, externalParticipants);
         }
     }
 
