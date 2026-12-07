@@ -11,6 +11,7 @@ import io.github.palexdev.materialfx.theming.MaterialFXStylesheets;
 import io.github.palexdev.materialfx.theming.UserAgentBuilder;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -65,5 +66,17 @@ public class App extends Application {
 
     public static void main(String[] args) {
         launch();
+    }
+
+    public static void basicLoader(Node node, URL location) {
+        FXMLLoader loader = new FXMLLoader(location);
+        loader.setRoot(node);
+        loader.setController(node);
+
+        try {
+            loader.load();
+        } catch (IOException exception) {
+            throw new RuntimeException(exception);
+        }
     }
 }

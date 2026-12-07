@@ -1,6 +1,5 @@
 package com.one_half_men.gui.components;
 
-import java.io.IOException;
 import java.util.Optional;
 
 import org.kordamp.ikonli.javafx.FontIcon;
@@ -8,10 +7,10 @@ import org.kordamp.ikonli.javafx.FontIcon;
 import com.one_half_men.app.models.FeedModel;
 import com.one_half_men.app.shelter.Resource;
 import com.one_half_men.app.user.Specialty;
+import com.one_half_men.gui.App;
 
 import io.github.palexdev.materialfx.controls.MFXButton;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.scene.control.ContentDisplay;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
@@ -22,18 +21,10 @@ public class FeedTile extends VBox {
     public FeedTile(FeedModel model) {
         this.model = model;
 
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("FeedTile.fxml"));
-        loader.setRoot(this);
-        loader.setController(this);
-
-        try {
-            loader.load();
-        } catch (IOException exception) {
-            throw new RuntimeException(exception);
-        }
+        App.basicLoader(this, getClass().getResource("FeedTile.fxml"));
     }
 
-    public final FeedModel model;
+    private final FeedModel model;
 
     @FXML
     private Text description;
