@@ -163,6 +163,10 @@ public class HurricaneApplication {
         return requestDb.get(key);
     }
 
+    public Request removeRequest(Key<Request> key) {
+        return requestDb.remove(key);
+    }
+
     public Set<Key<Request>> searchRequest(RequestQuery query) {
         return requestDb.search(query);
     }
