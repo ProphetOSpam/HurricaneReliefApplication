@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import io.github.palexdev.materialfx.dialogs.MFXGenericDialog?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<fx:root maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="520.0" type="MFXGenericDialog" xmlns="http://javafx.com/javafx/21.0.3-internal" xmlns:fx="http://javafx.com/fxml/1">
+   <padding>
+      <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+   </padding>
+   <top>
+      <Label text="Location" BorderPane.alignment="CENTER">
+         <font>
+            <Font size="22.0" />
+         </font></Label>
+   </top>
+   <center>
+      <VBox spacing="16.0" BorderPane.alignment="CENTER">
+         <children>
+            <HBox alignment="CENTER" VBox.vgrow="NEVER">
+               <children>
+                  <Button fx:id="coordinatesButton" mnemonicParsing="false" text="Coordinates" />
+                  <Button fx:id="addressButton" mnemonicParsing="false" text="Address" />
+               </children>
+            </HBox>
+            <HBox layoutX="10.0" layoutY="96.0" maxWidth="1.7976931348623157E308" spacing="8.0" />
+            <VBox fx:id="coordinateFields" spacing="10.0">
+               <children>
+                  <HBox maxWidth="1.7976931348623157E308" spacing="8.0">
+                     <children>
+                        <Pane prefWidth="100.0">
+                           <children>
+                              <Label text="Lattitude" />
+                           </children>
+                        </Pane>
+                        <TextField fx:id="lattitude" promptText="Lattitude" />
+                     </children>
+                  </HBox>
+                  <HBox maxWidth="1.7976931348623157E308" spacing="8.0">
+                     <children>
+                        <Pane prefWidth="100.0">
+                           <children>
+                              <Label text="Longitude" />
+                           </children>
+                        </Pane>
+                        <TextField fx:id="longitude" promptText="Longitude" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+            <VBox fx:id="addressFields" spacing="10.0">
+               <children>
+                  <HBox maxWidth="1.7976931348623157E308" spacing="8.0">
+                     <children>
+                        <Pane prefWidth="100.0">
+                           <children>
+                              <Label text="Street Address" />
+                           </children>
+                        </Pane>
+                        <TextField fx:id="streetAddress" promptText="Street Address" />
+                     </children>
+                  </HBox>
+                  <HBox maxWidth="1.7976931348623157E308" spacing="8.0">
+                     <children>
+                        <Pane prefWidth="100.0">
+                           <children>
+                              <Label text="City" />
+                           </children>
+                        </Pane>
+                        <TextField fx:id="city" promptText="City" />
+                     </children>
+                  </HBox>
+                  <HBox maxWidth="1.7976931348623157E308" spacing="8.0">
+                     <children>
+                        <Pane prefWidth="100.0">
+                           <children>
+                              <Label text="State" />
+                           </children>
+                        </Pane>
+                        <TextField fx:id="state" promptText="State" />
+                     </children>
+                  </HBox>
+                  <HBox maxWidth="1.7976931348623157E308" spacing="8.0">
+                     <children>
+                        <Pane prefWidth="100.0">
+                           <children>
+                              <Label text="Zip Code" />
+                           </children>
+                        </Pane>
+                        <TextField fx:id="zipCode" promptText="Longitude" text="Zip Code" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </center>
+</fx:root>

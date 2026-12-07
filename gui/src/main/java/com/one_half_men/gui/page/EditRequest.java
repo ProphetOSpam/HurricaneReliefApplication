@@ -12,6 +12,7 @@ import com.one_half_men.gui.components.EditableListItem;
 
 import javafx.fxml.FXML;
 import javafx.scene.layout.VBox;
+import javafx.scene.control.Button;
 import javafx.scene.control.TextArea;
 
 public class EditRequest extends VBox {
@@ -29,7 +30,7 @@ public class EditRequest extends VBox {
     private TextArea description;
 
     @FXML
-    private TextArea loc;
+    private Button loc;
 
     @FXML
     private VBox peopleAndAnimals;
@@ -78,5 +79,22 @@ public class EditRequest extends VBox {
                 externalParticipants.getChildren().add(item);
             }
         }
+    }
+
+    @FXML
+    public void onLocationPresed() {
+
+    }
+
+    private void save() {
+        APP.createRequest(Request.builder()
+                .description(description.getText())
+                // TODO: not implement yet
+                // .location()
+                // .beings()
+                // .requiredResources()
+                // .requiredSpecialties()
+                // .participants(participants)
+                .build());
     }
 }

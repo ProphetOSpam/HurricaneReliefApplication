@@ -1,8 +1,15 @@
 package com.one_half_men.gui.page;
 
+import java.time.LocalDate;
 import java.util.Set;
+import java.util.List;
 
+import com.one_half_men.app.being.Being;
+import com.one_half_men.app.being.Person;
+import com.one_half_men.app.being.PhoneNumber;
 import com.one_half_men.app.hurricane_application.HurricaneApplication;
+import com.one_half_men.app.location.Address;
+import com.one_half_men.app.location.Coordinates;
 import com.one_half_men.app.request.Request;
 import com.one_half_men.app.shelter.Resource;
 import com.one_half_men.app.user.Specialty;
@@ -18,11 +25,16 @@ public class RequestsFeed extends Feed {
                 Request.builder()
                         .description(
                                 "We are husband and husband in our 80s, our home of 35 years was destroyed in the hurricane. Bebop’s hand has a few cuts and scrapes")
+                        .location(new Coordinates(100.0, 100.0))
+                        .beings(Set.of(
+                                new Person("Jacob", "Lash", LocalDate.now(), List.of(),
+                                        new PhoneNumber("864", "124", "543"))))
                         .requiredResources(Set.of(
                                 new Resource.HumanCapacity(2),
                                 new Resource.AnimalCapacity(1),
                                 new Resource.MedicalStaff()))
                         .requiredSpecialties(Set.of(new Specialty.Transportation(2, Set.of())))
+                        .participants(Set.of())
                         .build(),
 
                 Request.builder()
