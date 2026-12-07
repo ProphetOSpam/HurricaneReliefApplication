@@ -9,6 +9,8 @@ import com.one_half_men.annotations.Query;
 import com.one_half_men.app.being.Being;
 import com.one_half_men.app.db.Key;
 import com.one_half_men.app.location.Location;
+import com.one_half_men.app.models.FeedModel;
+import com.one_half_men.app.models.FeedModellable;
 import com.one_half_men.app.shelter.Resource;
 import com.one_half_men.app.user.Specialty;
 import com.one_half_men.app.user.User;
@@ -26,7 +28,7 @@ import lombok.ToString;
 @ToString
 @AllArgsConstructor
 @Builder
-public class Request {
+public class Request implements FeedModellable {
     private @Setter Key<User> author;
     private @Setter @Builder.Default Optional<Key<User>> owner = Optional.empty();
     private @Builder.Default Boolean proxy = false;
@@ -75,4 +77,8 @@ public class Request {
     public boolean isClosed() {
         return closeReason.isPresent();
     }
+
+	public FeedModel getFeedModel() {
+		return new FeedModel(description, () -> -1, requiredResources, requiredSpecialties);
+	}
 }

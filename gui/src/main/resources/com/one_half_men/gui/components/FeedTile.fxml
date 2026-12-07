@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import io.github.palexdev.materialfx.controls.MFXScrollPane?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Text?>
+
+<fx:root maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="196.0" prefWidth="196.0" spacing="4.0" type="VBox" xmlns="http://javafx.com/javafx/21.0.3-internal" xmlns:fx="http://javafx.com/fxml/1">
+   <padding>
+      <Insets bottom="16.0" left="16.0" right="16.0" top="32.0" />
+   </padding>
+   <children>
+      <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="90.0" prefWidth="170.0">
+         <children>
+            <Text fx:id="description" strokeType="OUTSIDE" strokeWidth="0.0" text="&lt;description&gt;" wrappingWidth="170.0" />
+         </children>
+      </Pane>
+      <Text fx:id="distance" layoutX="26.0" layoutY="40.0" strokeType="OUTSIDE" strokeWidth="0.0" text="&lt;distance&gt;" />
+      <MFXScrollPane hbarPolicy="NEVER" pannable="true" vbarPolicy="NEVER" vmax="0.0">
+         <content>
+            <HBox fx:id="chips" prefHeight="100.0" prefWidth="200.0" />
+         </content>
+      </MFXScrollPane>
+   </children>
+</fx:root>

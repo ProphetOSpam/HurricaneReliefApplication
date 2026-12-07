@@ -8,7 +8,7 @@ open module com.one_half_men.gui {
 
     requires fr.brouillard.oss.cssfx;
 
-    requires com.one_half_men.app;
+    requires transitive com.one_half_men.app;
 
     requires MaterialFX;
     requires com.gluonhq.charm.glisten;

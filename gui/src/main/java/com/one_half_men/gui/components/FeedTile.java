@@ -1,0 +1,114 @@
+package com.one_half_men.gui.components;
+
+import java.io.IOException;
+import java.util.Optional;
+
+import org.kordamp.ikonli.javafx.FontIcon;
+
+import com.one_half_men.app.models.FeedModel;
+import com.one_half_men.app.shelter.Resource;
+import com.one_half_men.app.user.Specialty;
+
+import io.github.palexdev.materialfx.controls.MFXButton;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.control.ContentDisplay;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
+import javafx.scene.text.Text;
+
+public class FeedTile extends VBox {
+    public FeedTile(FeedModel model) {
+        this.model = model;
+
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("FeedTile.fxml"));
+        loader.setRoot(this);
+        loader.setController(this);
+
+        try {
+            loader.load();
+        } catch (IOException exception) {
+            throw new RuntimeException(exception);
+        }
+    }
+
+    public final FeedModel model;
+
+    @FXML
+    private Text description;
+
+    @FXML
+    private Text distance;
+
+    @FXML
+    private HBox chips;
+
+    private MFXButton createButton(String text, String iconCode) {
+        FontIcon icon = new FontIcon(iconCode);
+        icon.setIconSize(24);
+
+        MFXButton button = new MFXButton();
+        button.setText(text);
+        button.setGraphic(icon);
+        button.setContentDisplay(ContentDisplay.LEFT);
+
+        return button;
+    }
+
+    @FXML
+    public void initialize() {
+        description.setText(model.description());
+        distance.setText(String.format("%.1f mi away", model.distance().getAsDouble()));
+
+        var children = chips.getChildren();
+
+        for (Resource resource : model.resources()) {
+            String iconCode;
+            Optional<Integer> value = Optional.empty();
+
+            switch (resource) {
+                case Resource.HumanCapacity r -> {
+                    iconCode = "mdi2h-human";
+                    value = Optional.of(r.remaining());
+                }
+
+                case Resource.AnimalCapacity r -> {
+                    iconCode = "mdi2p-paw";
+                    value = Optional.of(r.remaining());
+                }
+
+                case Resource.MedicalStaff r -> {
+                    iconCode = "mdi2m-medical-bag";
+                }
+
+                case Resource.WheelchairAccessible r -> {
+                    iconCode = "mdi2w-wheelchair-accessibility";
+                }
+
+                default -> {
+                    continue;
+                }
+            }
+
+            children.add(createButton(value.isPresent() ? String.valueOf(value.get()) : "", iconCode));
+        }
+
+        for (Specialty specialty : model.specialties()) {
+            String iconCode;
+            Optional<Integer> value = Optional.empty();
+
+            switch (specialty) {
+                case Specialty.Transportation s -> {
+                    iconCode = "mdi2c-car";
+                    value = Optional.of(s.getCapacity());
+                }
+
+                default -> {
+                    continue;
+                }
+            }
+
+            children.add(createButton(value.isPresent() ? String.valueOf(value.get()) : "", iconCode));
+        }
+    }
+}
