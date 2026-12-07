@@ -13,35 +13,35 @@
             <VBox>
                <children>
                   <Label text="Description" />
-                  <TextArea id="description" prefHeight="200.0" prefWidth="200.0" wrapText="true" />
+                  <TextArea fx:id="description" prefHeight="200.0" prefWidth="200.0" wrapText="true" />
                </children>
             </VBox>
             <Line endX="372.0" strokeWidth="0.2" />
             <VBox>
                <children>
                   <Label text="Location" />
-                  <TextArea id="amogus" editable="false" prefHeight="10.0" wrapText="true" />
+                  <TextArea fx:id="loc" editable="false" prefHeight="10.0" wrapText="true" />
                </children>
             </VBox>
             <Line endX="372.0" strokeWidth="0.2" />
             <VBox>
                <children>
                   <Label text="People &amp; Animals" />
-                  <VBox id="peopleAndAnimals" prefHeight="200.0" prefWidth="100.0" />
+                  <VBox fx:id="peopleAndAnimals" prefHeight="200.0" prefWidth="100.0" />
                </children>
             </VBox>
             <Line endX="372.0" strokeWidth="0.2" />
             <VBox>
                <children>
                   <Label text="Aid Requested" />
-                  <VBox id="aidRequested" prefHeight="200.0" prefWidth="100.0" />
+                  <VBox fx:id="aidRequested" prefHeight="200.0" prefWidth="100.0" />
                </children>
             </VBox>
             <Line endX="372.0" strokeWidth="0.2" />
             <VBox>
                <children>
                   <Label text="External Participants" />
-                  <VBox id="externalParticipants" prefHeight="200.0" prefWidth="100.0" />
+                  <VBox fx:id="externalParticipants" prefHeight="200.0" prefWidth="100.0" />
                </children>
             </VBox>
             <Line endX="372.0" strokeWidth="0.2" />
