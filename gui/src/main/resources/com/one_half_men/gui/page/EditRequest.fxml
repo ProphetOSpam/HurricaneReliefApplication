@@ -3,51 +3,92 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.shape.Line?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
 
 <fx:root prefHeight="917.0" prefWidth="412.0" spacing="20.0" type="VBox" xmlns="http://javafx.com/javafx/21.0.3-internal" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <VBox spacing="20.0">
-         <children>
-            <VBox>
+      <ScrollPane fx:id="scrollPane" hbarPolicy="NEVER" hmax="0.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" style="-fx-background-color: transparent;" vbarPolicy="NEVER">
+         <content>
+            <VBox maxHeight="1.7976931348623157E308" spacing="20.0">
                <children>
-                  <Label text="Description" />
-                  <TextArea fx:id="description" prefHeight="200.0" prefWidth="200.0" wrapText="true" />
+                  <VBox>
+                     <children>
+                        <Label text="Description" />
+                        <TextArea fx:id="description" maxWidth="1.7976931348623157E308" wrapText="true" />
+                     </children>
+                  </VBox>
+                  <Region maxHeight="-Infinity" minHeight="-Infinity" prefHeight="0.2" style="-fx-background-color: black;" />
+                  <VBox>
+                     <children>
+                        <Label text="Location" />
+                        <Button fx:id="loc" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onLocationPressed" />
+                     </children>
+                  </VBox>
+                  <Region maxHeight="-Infinity" minHeight="-Infinity" prefHeight="0.2" style="-fx-background-color: black;" />
+                  <VBox spacing="20.0">
+                     <children>
+                        <GridPane>
+                           <columnConstraints>
+                              <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" minWidth="10.0" />
+                              <ColumnConstraints halignment="RIGHT" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                           </columnConstraints>
+                           <rowConstraints>
+                              <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                           </rowConstraints>
+                           <children>
+                              <Label text="People &amp; Animals" />
+                              <Button mnemonicParsing="false" text="New" GridPane.columnIndex="1">
+                                 <graphic>
+                                    <FontIcon iconLiteral="mdi2p-plus" />
+                                 </graphic>
+                              </Button>
+                           </children>
+                        </GridPane>
+                        <VBox fx:id="peopleAndAnimals" prefHeight="200.0" prefWidth="100.0" spacing="10.0" />
+                        <Region maxHeight="-Infinity" minHeight="-Infinity" prefHeight="0.2" style="-fx-background-color: black;" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="20.0">
+                     <children>
+                        <GridPane>
+                           <columnConstraints>
+                              <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" minWidth="10.0" />
+                              <ColumnConstraints halignment="RIGHT" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                           </columnConstraints>
+                           <rowConstraints>
+                              <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                           </rowConstraints>
+                           <children>
+                              <Label text="Aid Requested" />
+                              <Button mnemonicParsing="false" text="New" GridPane.columnIndex="1">
+                                 <graphic>
+                                    <FontIcon iconLiteral="mdi2p-plus" />
+                                 </graphic>
+                              </Button>
+                           </children>
+                        </GridPane>
+                        <VBox fx:id="aidRequested" prefHeight="200.0" prefWidth="100.0" spacing="10.0" />
+                     </children>
+                  </VBox>
+                  <Region maxHeight="-Infinity" minHeight="-Infinity" prefHeight="0.2" style="-fx-background-color: black;" />
+                  <VBox spacing="20.0">
+                     <children>
+                        <Label text="External Participants" />
+                        <VBox fx:id="externalParticipants" prefHeight="200.0" prefWidth="100.0" spacing="10.0" />
+                     </children>
+                  </VBox>
+                  <Region maxHeight="-Infinity" minHeight="-Infinity" prefHeight="0.2" style="-fx-background-color: black;" />
                </children>
             </VBox>
-            <Line endX="372.0" strokeWidth="0.2" />
-            <VBox>
-               <children>
-                  <Label text="Location" />
-                  <Button fx:id="loc" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onLocationPressed" text="(0, 0)" />
-               </children>
-            </VBox>
-            <Line endX="372.0" strokeWidth="0.2" />
-            <VBox>
-               <children>
-                  <Label text="People &amp; Animals" />
-                  <VBox fx:id="peopleAndAnimals" prefHeight="200.0" prefWidth="100.0" />
-               </children>
-            </VBox>
-            <Line endX="372.0" strokeWidth="0.2" />
-            <VBox>
-               <children>
-                  <Label text="Aid Requested" />
-                  <VBox fx:id="aidRequested" prefHeight="200.0" prefWidth="100.0" />
-               </children>
-            </VBox>
-            <Line endX="372.0" strokeWidth="0.2" />
-            <VBox>
-               <children>
-                  <Label text="External Participants" />
-                  <VBox fx:id="externalParticipants" prefHeight="200.0" prefWidth="100.0" />
-               </children>
-            </VBox>
-            <Line endX="372.0" strokeWidth="0.2" />
-         </children>
-      </VBox>
+         </content>
+      </ScrollPane>
    </children>
    <padding>
       <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />

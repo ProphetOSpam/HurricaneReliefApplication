@@ -18,6 +18,7 @@ import javafx.fxml.FXML;
 import javafx.stage.Popup;
 import javafx.scene.layout.VBox;
 import javafx.scene.control.Button;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextArea;
 
 public class EditRequest extends VBox {
@@ -34,6 +35,9 @@ public class EditRequest extends VBox {
 
         App.basicLoader(this, getClass().getResource("EditRequest.fxml"));
     }
+
+    @FXML
+    private ScrollPane scrollPane;
 
     @FXML
     private TextArea description;
@@ -54,6 +58,8 @@ public class EditRequest extends VBox {
 
     @FXML
     public void initialize() {
+        scrollPane.setFitToWidth(true);
+
         description.setText(request.getDescription());
         loc.setText(request.getLocation().toText());
         {
@@ -107,6 +113,14 @@ public class EditRequest extends VBox {
         popup.getContent().add(screen);
 
         popup.show(getScene().getWindow());
+    }
+
+    @FXML
+    public void newBeing() {
+    }
+
+    @FXML
+    public void newAid() {
     }
 
     private void save() throws PermissionsError {

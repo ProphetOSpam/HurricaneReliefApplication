@@ -5,14 +5,13 @@ import org.kordamp.ikonli.javafx.FontIcon;
 import com.one_half_men.gui.App;
 
 import io.github.palexdev.materialfx.controls.MFXButton;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
-import javafx.scene.layout.HBox;
+import javafx.scene.layout.GridPane;
 import lombok.Getter;
 import lombok.Setter;
 
-public class EditableListItem<T> extends HBox {
+public class EditableListItem<T> extends GridPane {
     public EditableListItem() {
         App.basicLoader(this, getClass().getResource("EditableListItem.fxml"));
     }
