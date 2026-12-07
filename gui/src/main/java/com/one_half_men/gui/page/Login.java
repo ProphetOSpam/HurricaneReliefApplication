@@ -40,7 +40,7 @@ public class Login {
             return;
         }
 
-        App.setRoot("page/Feed");
+        App.setRoot(new RequestsFeed());
     }
 
     @FXML

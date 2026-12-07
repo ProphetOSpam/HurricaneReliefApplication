@@ -2,6 +2,10 @@ package com.one_half_men.gui.components;
 
 import java.io.IOException;
 
+import com.one_half_men.gui.App;
+import com.one_half_men.gui.page.RequestsFeed;
+import com.one_half_men.gui.page.SheltersFeed;
+
 import io.github.palexdev.materialfx.controls.MFXButton;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -37,11 +41,11 @@ public class NavBar extends HBox {
 
     @FXML
     private void onRequestsAction(ActionEvent event) {
-        System.out.println("Requests Action");
+        App.setRoot(new RequestsFeed());
     }
 
     @FXML
     private void onSheltersAction(ActionEvent event) {
-        System.out.println("Shelters Action");
+        App.setRoot(new SheltersFeed());
     }
 }
