@@ -62,11 +62,11 @@ public class EditPerson extends MFXGenericDialog {
         for (SpecialNeed need : person.getSpecialNeeds()) {
             EditableListItem<SpecialNeed> item = new EditableListItem<>() {
                 @Override 
-                public void onEdit(ActionEvent event) {
+                public void onEdit() {
                 }
 
                 @Override 
-                public void onDelete(ActionEvent event) {
+                public void onDelete() {
                     specialNeeds.getChildren().remove(this);
                 }
             };
