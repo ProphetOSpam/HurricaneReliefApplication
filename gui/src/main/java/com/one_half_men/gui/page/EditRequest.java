@@ -84,7 +84,7 @@ public class EditRequest extends EditPage {
                 }
             });
         } else {
-            newAid.setOnAction(event -> makeListItemAid(null, aidRequested));
+            newAid.setOnAction(event -> makeListItemResource(null, aidRequested));
             newBeing.setOnAction(event -> makeListItemBeing(null, peopleAndAnimals));
             Util.disableNode(participate);
         }

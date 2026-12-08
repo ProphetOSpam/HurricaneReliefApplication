@@ -34,7 +34,7 @@ public class EditShelter extends EditPage {
         if (!editable) {
             Util.disableNode(newAid);
         } else {
-            newAid.setOnAction(event -> makeListItemAid(null, aidSupplied));
+            newAid.setOnAction(event -> makeListItemResource(null, aidSupplied));
         }
     }
 
