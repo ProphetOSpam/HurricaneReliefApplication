@@ -64,7 +64,10 @@ public class EditShelter extends EditPage {
         var item = makeListItemBeing(APP.getUser(shelter.getOwner()).getPerson(), owners);
         item.makeImmutable();
 
-        loc.setText(shelter.getLocation().toText());
+        if (shelter.getLocation() != null) {
+            loc.setText(shelter.getLocation().toText());
+            location = shelter.getLocation();
+        }
 
         for (Resource resource : shelter.getResources()) {
             makeListItemResource(resource, aidSupplied);
