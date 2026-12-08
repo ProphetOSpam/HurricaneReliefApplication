@@ -54,6 +54,7 @@ public class EditBeing extends EditScreen<EditBeing.Modes> {
                 lastName.setPromptText("Last Name");
 
                 dob.setPromptText("MM/DD/YYYY");
+                dob.setPrefWidth(Double.POSITIVE_INFINITY);
 
                 container.getChildren().addAll(
                         firstName,
