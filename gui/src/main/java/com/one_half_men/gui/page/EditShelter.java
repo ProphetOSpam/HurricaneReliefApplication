@@ -114,6 +114,6 @@ public class EditShelter extends EditPage {
 
     @FXML
     private void close() {
-        App.setRoot(new RequestsFeed());
+        App.setRoot(new SheltersFeed());
     }
 }
