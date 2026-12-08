@@ -125,6 +125,10 @@ public abstract class EditPage extends BorderPane {
                     @FXML
                     public void onSave() {
                         item.setInternal(get());
+                        String icon = Util.getResourceIcon(item.getInternal());
+                        if (icon != null) {
+                            item.icon.setIconLiteral(icon);
+                        }
                         onClose();
                     }
 
@@ -143,7 +147,12 @@ public abstract class EditPage extends BorderPane {
             }
         };
 
-        item.icon.setIconLiteral(Util.getResourceIcon(item.getInternal()));
+        if (item.getInternal() != null) {
+            String icon = Util.getResourceIcon(item.getInternal());
+            if (icon != null) {
+                item.icon.setIconLiteral(icon);
+            }
+        }
 
         if (!editable) {
             item.makeImmutable();
