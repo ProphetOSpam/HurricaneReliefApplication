@@ -19,5 +19,5 @@ public abstract class Feed extends View {
     @FXML
     protected FlowPane pub;
 
-    protected abstract <T> void addToPane(FeedModellable<T> modellable, FlowPane pane);
+    protected abstract <T> void addToPane(Key<T> key, FeedModellable<T> modellable, FlowPane pane);
 }

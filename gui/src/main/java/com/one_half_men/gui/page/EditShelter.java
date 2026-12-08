@@ -1,7 +1,6 @@
 package com.one_half_men.gui.page;
 
-import java.awt.TextField;
-
+import com.one_half_men.app.db.Key;
 import com.one_half_men.app.error.PermissionsError;
 import com.one_half_men.app.hurricane_application.HurricaneApplication;
 import com.one_half_men.app.location.Location;
@@ -15,19 +14,22 @@ import com.one_half_men.gui.components.ListItem;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 
 public class EditShelter extends EditPage {
     private static final HurricaneApplication APP = HurricaneApplication.getInstance();
 
+    private final Key<Shelter> shelterKey;
     private final Shelter shelter;
 
-    public EditShelter(Shelter request, boolean editable) {
+    public EditShelter(Key<Shelter> key, boolean editable) {
         super(editable);
 
-        this.shelter = request;
+        this.shelterKey = key;
+        this.shelter = APP.getShelter(key);
 
-        App.basicLoader(this, getClass().getResource("EditRequest.fxml"));
+        App.basicLoader(this, getClass().getResource("EditShelter.fxml"));
 
         if (!editable) {
             Util.disableNode(newAid);

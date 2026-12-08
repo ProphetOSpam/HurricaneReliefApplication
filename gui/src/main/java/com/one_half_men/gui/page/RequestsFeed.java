@@ -45,12 +45,12 @@ public class RequestsFeed extends Feed {
     }
 
     @Override
-    protected <T> void addToPane(FeedModellable<T> modellable, FlowPane pane) {
-        pane.getChildren().add(new FeedTile<T>(modellable.getFeedModel(), pane == mine) {
+    protected <T> void addToPane(Key<T> key, FeedModellable<T> modellable, FlowPane pane) {
+        pane.getChildren().add(new FeedTile<T>(key, modellable.getFeedModel(), pane == mine) {
             @FXML
             @Override
             public void onPressed(MouseEvent event) {
-                App.setRoot(new EditRequest((Request) model.modelled, editable));
+                App.setRoot(new EditRequest((Key<Request>) key, editable));
             }
         });
     }

@@ -20,20 +20,21 @@ public class SheltersFeed extends Feed {
     @FXML
     public void initialize() {
         Shelter[] shelters = new Shelter[] {
-                Shelter.builder()
-                        .name("The Bear Pit")
-                        .resources(Set.of(
-                                new Resource.HumanCapacity(2),
-                                new Resource.AllowedPets(Set.of()),
-                                new Resource.WheelchairAccessible()))
-                        .build(),
-
-                Shelter.builder()
-                        .name("The Baroness")
-                        .resources(Set.of(
-                                new Resource.HumanCapacity(50),
-                                new Resource.AllowedPets(Set.of())))
-                        .build()
+                // Shelter.builder()
+                // .name("The Bear Pit")
+                // .resources(Set.of(
+                // new Resource.HumanCapacity(2),
+                // new Resource.AllowedPets(Set.of()),
+                // new Resource.WheelchairAccessible()))
+                // .build(),
+                //
+                // Shelter.builder()
+                // .name("The Baroness")
+                // .resources(Set.of(
+                // new Resource.HumanCapacity(50),
+                // new Resource.AllowedPets(Set.of())))
+                // .build()
+                //
         };
 
         for (Shelter shelter : shelters) {
@@ -50,12 +51,12 @@ public class SheltersFeed extends Feed {
     }
 
     @Override
-    protected <T> void addToPane(FeedModellable<T> modellable, FlowPane pane) {
-        pane.getChildren().add(new FeedTile<T>(modellable.getFeedModel(), pane == mine) {
+    protected <T> void addToPane(Key<T> key, FeedModellable<T> modellable, FlowPane pane) {
+        pane.getChildren().add(new FeedTile<T>(key, modellable.getFeedModel(), pane == mine) {
             @FXML
             @Override
             public void onPressed(MouseEvent event) {
-                App.setRoot(new EditShelter((Shelter) model.modelled, editable));
+                App.setRoot(new EditShelter((Key<Shelter>) key, editable));
             }
         });
     }
