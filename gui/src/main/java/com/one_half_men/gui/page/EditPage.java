@@ -9,6 +9,7 @@ import com.one_half_men.app.user.User;
 import com.one_half_men.gui.components.EditAid;
 import com.one_half_men.gui.components.EditBeing;
 import com.one_half_men.gui.components.ListItem;
+import com.one_half_men.gui.Util;
 
 import javafx.fxml.FXML;
 import javafx.scene.Node;
@@ -131,6 +132,8 @@ public abstract class EditPage extends BorderPane {
                 pane.getChildren().remove(this);
             }
         };
+
+        item.icon.setIconLiteral(Util.getResourceIcon(item.getInternal()));
 
         if (!editable) {
             item.makeImmutable();

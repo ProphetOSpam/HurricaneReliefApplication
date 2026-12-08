@@ -40,7 +40,7 @@ public class ListItem<T> extends GridPane {
     protected Label name;
 
     @FXML
-    protected FontIcon icon;
+    public FontIcon icon;
 
     @FXML
     protected MFXButton delete;
