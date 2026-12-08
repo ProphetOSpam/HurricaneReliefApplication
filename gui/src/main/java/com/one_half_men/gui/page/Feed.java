@@ -5,6 +5,7 @@ import com.one_half_men.app.db.Key;
 import com.one_half_men.app.models.FeedModellable;
 import com.one_half_men.gui.App;
 
+import io.github.palexdev.materialfx.controls.MFXButton;
 import javafx.fxml.FXML;
 import javafx.scene.layout.FlowPane;
 
@@ -12,6 +13,9 @@ public abstract class Feed extends View {
     public Feed() {
         App.basicLoader(this, Feed.class.getResource("Feed.fxml"));
     }
+
+    @FXML
+    protected MFXButton add;
 
     @FXML
     protected FlowPane mine;

@@ -1,11 +1,9 @@
 package com.one_half_men.gui.page;
 
-import java.util.Set;
-
 import com.one_half_men.app.db.Key;
+import com.one_half_men.app.db.ShelterDb;
 import com.one_half_men.app.hurricane_application.HurricaneApplication;
 import com.one_half_men.app.models.FeedModellable;
-import com.one_half_men.app.shelter.Resource;
 import com.one_half_men.app.shelter.Shelter;
 import com.one_half_men.gui.App;
 import com.one_half_men.gui.components.FeedTile;
@@ -19,35 +17,13 @@ public class SheltersFeed extends Feed {
 
     @FXML
     public void initialize() {
-        Shelter[] shelters = new Shelter[] {
-                // Shelter.builder()
-                // .name("The Bear Pit")
-                // .resources(Set.of(
-                // new Resource.HumanCapacity(2),
-                // new Resource.AllowedPets(Set.of()),
-                // new Resource.WheelchairAccessible()))
-                // .build(),
-                //
-                // Shelter.builder()
-                // .name("The Baroness")
-                // .resources(Set.of(
-                // new Resource.HumanCapacity(50),
-                // new Resource.AllowedPets(Set.of())))
-                // .build()
-                //
-        };
-
-        for (Shelter shelter : shelters) {
-            Key<Shelter> key = APP.createShelter(shelter);
-
-            addToPane(key, shelter, mine);
-            addToPane(key, shelter, pub);
+        for (var entry : ShelterDb.getInstance().base.getEntries().entrySet()) {
+            if (entry.getValue().getOwner().equals(APP.getLoggedInUserKey().get())) {
+                addToPane(entry.getKey(), entry.getValue(), mine);
+            } else {
+                addToPane(entry.getKey(), entry.getValue(), pub);
+            }
         }
-
-        // for (Key<Shelter> key : APP.getLoggedInUser().get().getOwnedShelters()) {
-        // Shelter shelter = APP.getShelter(key);
-        // addToPane(shelter, mine);
-        // }
     }
 
     @Override
@@ -59,5 +35,10 @@ public class SheltersFeed extends Feed {
                 App.setRoot(new EditShelter((Key<Shelter>) key, editable));
             }
         });
+    }
+
+    @FXML
+    public void add() {
+        App.setRoot(new EditShelter(APP.createShelter(Shelter.builder().build()), true));
     }
 }
