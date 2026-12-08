@@ -109,6 +109,7 @@ public class EditRequest extends EditPage {
     }
 
     @SuppressWarnings("unchecked")
+    @FXML
     private void save() throws PermissionsError {
         APP.editRequest(request, request -> {
             request.setDescription(description.getText());
@@ -118,5 +119,12 @@ public class EditRequest extends EditPage {
                 return item.getInternal();
             }).collect(Collectors.toSet()));
         });
+
+        close();
+    }
+
+    @FXML
+    private void close() {
+        App.setRoot(new RequestsFeed());
     }
 }
