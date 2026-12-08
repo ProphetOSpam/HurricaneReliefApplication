@@ -16,6 +16,7 @@ import com.one_half_men.gui.components.EditLocation;
 import com.one_half_men.gui.components.ListItem;
 
 import javafx.fxml.FXML;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextArea;
@@ -27,10 +28,13 @@ public class EditRequest extends EditPage {
 
     private final Request request;
 
-    @FXML 
+    @FXML
+    protected Button participate;
+
+    @FXML
     protected Button newAid;
 
-    @FXML 
+    @FXML
     protected Button newBeing;
 
     public EditRequest(Request request, boolean editable) {
@@ -43,9 +47,31 @@ public class EditRequest extends EditPage {
         if (!editable) {
             Util.disableNode(newAid);
             Util.disableNode(newBeing);
+            participate.setOnAction(event -> {
+                Key<User> key = APP.getLoggedInUserKey().get();
+                var participants = request.getParticipants();
+
+                if (participants.contains(key)) {
+                    for (Node node : externalParticipants.getChildren()) {
+                        @SuppressWarnings("unchecked")
+						var item = (ListItem<Key<User>>) node;
+                        if (item.getInternal().equals(key)) {
+                            externalParticipants.getChildren().remove(node);
+                            participants.remove(key);
+                            participate.setText("Participate");
+                            break;
+                        }
+                    }
+                } else {
+                    participants.add(key);
+                    makeListItemUser(key, externalParticipants);
+                    participate.setText("Unparticipate");
+                }
+            });
         } else {
             newAid.setOnAction(event -> makeListItemAid(null, aidRequested));
             newBeing.setOnAction(event -> makeListItemBeing(null, peopleAndAnimals));
+            Util.disableNode(participate);
         }
     }
 

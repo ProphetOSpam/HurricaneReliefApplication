@@ -2,6 +2,7 @@ package com.one_half_men.gui.page;
 
 import java.time.LocalDate;
 import java.util.Set;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 
@@ -32,20 +33,25 @@ public class RequestsFeed extends Feed {
                         .description(
                                 "We are husband and husband in our 80s, our home of 35 years was destroyed in the hurricane. Bebop’s hand has a few cuts and scrapes")
                         .location(new Coordinates(100.0, 100.0))
-                        .beings(Set.of(
-                                new Person("Jacob", "Lash", LocalDate.now(), List.of(),
-                                        new PhoneNumber("864", "124", "543"))))
-                        .requiredResources(Set.of(
+                        .beings(new HashSet<>(Set.of(
+                                new Person("Jacob",
+                                        "Lash",
+                                        LocalDate.now(),
+                                        List.of(),
+                                        new PhoneNumber("864", "124", "543")))))
+                        .requiredResources(new HashSet<>(Set.of(
                                 new Resource.HumanCapacity(2),
                                 new Resource.AnimalCapacity(1),
-                                new Resource.MedicalStaff()))
-                        .requiredSpecialties(Set.of(new Specialty.Transportation(2, Set.of())))
-                        .participants(Set.of(bebop))
+                                new Resource.MedicalStaff())))
+                        .requiredSpecialties(new HashSet<>(Set.of(new Specialty.Transportation(2, Set.of()))))
+                        .participants(new HashSet<>(Set.of(bebop)))
                         .build(),
 
                 Request.builder()
                         .description("TEST")
-                        .requiredResources(Set.of(new Resource.MedicalStaff(), new Resource.WheelchairAccessible()))
+                        .requiredResources(new HashSet<>(Set.of(
+                                new Resource.MedicalStaff(),
+                                new Resource.WheelchairAccessible())))
                         .build()
         };
 

@@ -6,18 +6,17 @@ import com.one_half_men.app.db.Key;
 import com.one_half_men.app.hurricane_application.HurricaneApplication;
 import com.one_half_men.app.shelter.Resource;
 import com.one_half_men.app.user.User;
-import com.one_half_men.gui.components.ListItem;
 import com.one_half_men.gui.components.EditAid;
 import com.one_half_men.gui.components.EditBeing;
 import com.one_half_men.gui.components.ListItem;
 
 import javafx.fxml.FXML;
 import javafx.scene.Node;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
-import javafx.scene.layout.VBox;
 import javafx.stage.Popup;
 
-public abstract class EditPage extends VBox {
+public abstract class EditPage extends BorderPane {
     protected static final HurricaneApplication APP = HurricaneApplication.getInstance();
 
     protected final Popup popup = new Popup();
