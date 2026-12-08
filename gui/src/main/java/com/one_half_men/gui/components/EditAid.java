@@ -113,7 +113,7 @@ public class EditAid extends EditScreen<EditAid.Modes> {
 
         public static final class WheelchairAccessible implements Modes {
             private final VBox container = new VBox();
-            private final Button swapToButton = new Button("WheelchairAccessible");
+            private final Button swapToButton = new Button("Wheelchair Accessible");
 
             @Override
             public Node container() {
