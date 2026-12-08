@@ -48,8 +48,13 @@ public sealed interface Resource extends ToText {
         int current;
         int max;
 
-        public AnimalCapacity(int max) {
+        public AnimalCapacity(int max, int current) {
             this.max = max;
+            this.current = current;
+        }
+
+        public AnimalCapacity(int max) {
+            this(max, 0);
         }
 
         @Override
@@ -70,7 +75,7 @@ public sealed interface Resource extends ToText {
 
         @Override
         public String toText() {
-            return String.format("Animal capacity: %d", current);
+            return String.format("Animal Capacity: %d", remaining());
         }
     }
 
@@ -79,8 +84,13 @@ public sealed interface Resource extends ToText {
         int current;
         int max;
 
-        public HumanCapacity(int max) {
+        public HumanCapacity(int max, int current) {
             this.max = max;
+            this.current = current;
+        }
+
+        public HumanCapacity(int max) {
+            this(max, 0);
         }
 
         @Override
@@ -101,7 +111,7 @@ public sealed interface Resource extends ToText {
 
         @Override
         public String toText() {
-            return String.format("Human capacity: %d", current);
+            return String.format("Human Capacity: %d", remaining());
         }
     }
 

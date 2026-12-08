@@ -6,6 +6,8 @@ import com.one_half_men.app.db.Key;
 import com.one_half_men.app.hurricane_application.HurricaneApplication;
 import com.one_half_men.app.shelter.Resource;
 import com.one_half_men.app.user.User;
+import com.one_half_men.gui.components.ListItem;
+import com.one_half_men.gui.components.EditAid;
 import com.one_half_men.gui.components.EditBeing;
 import com.one_half_men.gui.components.ListItem;
 
@@ -97,16 +99,15 @@ public abstract class EditPage extends VBox {
             @FXML
             public void onEdit() {
                 ListItem<Resource> item = this;
-                System.out.println(getInternal().toText());
 
-                // popup(new EditAid(getInternal()) {
-                // @FXML
-                // public void onClose() {
-                // item.setInternal(get());
-                // popup.getContent().removeFirst();
-                // popup.hide();
-                // }
-                // });
+                popup(new EditAid(getInternal()) {
+                    @FXML
+                    public void onClose() {
+                        item.setInternal(get());
+                        popup.getContent().removeFirst();
+                        popup.hide();
+                    }
+                });
             }
 
             @Override
