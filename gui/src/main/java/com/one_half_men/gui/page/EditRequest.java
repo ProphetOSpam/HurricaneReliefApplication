@@ -20,6 +20,7 @@ import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextArea;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 
 // Probably needs abstraction, as editShelter is very similar
@@ -31,6 +32,12 @@ public class EditRequest extends EditPage {
 
     @FXML
     protected Button participate;
+
+    @FXML
+    protected Button close;
+
+    @FXML
+    protected Button save;
 
     @FXML
     protected Button newAid;
@@ -49,14 +56,20 @@ public class EditRequest extends EditPage {
         if (!editable) {
             Util.disableNode(newAid);
             Util.disableNode(newBeing);
-            participate.setOnAction(event -> {
-                Key<User> key = APP.getLoggedInUserKey().get();
-                var participants = request.getParticipants();
+            Util.disableNode(save);
 
+            GridPane.setColumnSpan(close, 2);
+
+            Key<User> key = APP.getLoggedInUserKey().get();
+            var participants = request.getParticipants();
+
+            participate.setText(participants.contains(key) ? "Unparticipate" : "Participate");
+
+            participate.setOnAction(event -> {
                 if (participants.contains(key)) {
                     for (Node node : externalParticipants.getChildren()) {
                         @SuppressWarnings("unchecked")
-						var item = (ListItem<Key<User>>) node;
+                        var item = (ListItem<Key<User>>) node;
                         if (item.getInternal().equals(key)) {
                             externalParticipants.getChildren().remove(node);
                             participants.remove(key);
@@ -144,21 +157,19 @@ public class EditRequest extends EditPage {
 
     @SuppressWarnings("unchecked")
     @FXML
-    private void save() throws PermissionsError {
-        APP.editRequest(request, request -> {
-            request.setDescription(description.getText());
-            request.setLocation(location);
-            request.setRequiredResources(aidRequested.getChildren().stream().map(child -> {
-                ListItem<Resource> item = (ListItem<Resource>) child;
-                return item.getInternal();
-            }).collect(Collectors.toSet()));
-        });
+    private void onSave() throws PermissionsError {
+        request.setDescription(description.getText());
+        request.setLocation(location);
+        request.setRequiredResources(aidRequested.getChildren().stream().map(child -> {
+            ListItem<Resource> item = (ListItem<Resource>) child;
+            return item.getInternal();
+        }).collect(Collectors.toSet()));
 
-        close();
+        onClose();
     }
 
     @FXML
-    private void close() {
+    private void onClose() {
         App.setRoot(new RequestsFeed());
     }
 }
