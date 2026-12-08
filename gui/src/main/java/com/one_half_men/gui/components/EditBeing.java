@@ -41,7 +41,7 @@ public class EditBeing extends EditScreen<EditBeing.Modes> {
 
         public static sealed abstract class BeingMode implements Modes {
             protected final VBox container = new VBox();
-            protected final Button swapToButton = new Button("Person");
+            protected final Button swapToButton = new Button("Being");
 
             protected final TextField firstName = new TextField();
             protected final TextField lastName = new TextField();
@@ -102,6 +102,8 @@ public class EditBeing extends EditScreen<EditBeing.Modes> {
             public AnimalMode(VBox parent) {
                 super(parent);
 
+                swapToButton.setText("Animal");
+
                 species.setPromptText("Species");
 
                 container.getChildren().addAll(species);
@@ -139,6 +141,8 @@ public class EditBeing extends EditScreen<EditBeing.Modes> {
 
             public PersonMode(VBox parent) {
                 super(parent);
+
+                swapToButton.setText("Person");
 
                 countryCode.setPromptText("Country Code (+1)");
                 areaCode.setPromptText("Area Code (123)");
@@ -191,12 +195,16 @@ public class EditBeing extends EditScreen<EditBeing.Modes> {
         title.setText("Being");
 
         animalMode = new Modes.AnimalMode(containerBox);
+        animalMode.swapToButton.setOnAction(event -> switchTo(animalMode));
+
         personMode = new Modes.PersonMode(containerBox);
+        personMode.swapToButton.setOnAction(event -> switchTo(personMode));
 
         modes = new Modes[] { animalMode, personMode };
 
         for (var m : modes) {
             buttonRow.getChildren().add(m.swapToButton());
+            m.disable();
         }
     }
 
