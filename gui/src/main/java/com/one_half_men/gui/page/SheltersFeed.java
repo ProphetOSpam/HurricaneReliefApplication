@@ -39,6 +39,8 @@ public class SheltersFeed extends Feed {
 
     @FXML
     public void add() {
-        App.setRoot(new EditShelter(APP.createShelter(Shelter.builder().build()), true));
+        App.setRoot(new EditShelter(
+                APP.createShelter(Shelter.builder().owner(APP.getLoggedInUserKey().get()).build()),
+                true));
     }
 }

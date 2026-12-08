@@ -40,6 +40,8 @@ public class RequestsFeed extends Feed {
 
     @FXML
     public void add() {
-        App.setRoot(new EditRequest(APP.createRequest(Request.builder().build()), true));
+        App.setRoot(new EditRequest(
+                APP.createRequest(Request.builder().author(APP.getLoggedInUserKey().get()).build()),
+                true));
     }
 }
