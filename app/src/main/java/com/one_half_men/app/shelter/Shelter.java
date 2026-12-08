@@ -34,7 +34,7 @@ public class Shelter implements FeedModellable<Shelter> {
     public FeedModel<Shelter> getFeedModel() {
         return FeedModel.<Shelter>builder()
                 .isTitle(true)
-                .description(Optional.of(name))
+                .description(name)
                 .resources(Optional.of(resources))
                 .modelled(this)
                 .build();

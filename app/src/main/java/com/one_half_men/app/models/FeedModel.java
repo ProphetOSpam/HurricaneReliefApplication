@@ -16,7 +16,7 @@ public class FeedModel<T> {
     public boolean isTitle = false;
 
     @Builder.Default
-    public Optional<String> description = Optional.empty();
+    public String description = "";
 
     @Builder.Default
     public DoubleSupplier distance = () -> -1;

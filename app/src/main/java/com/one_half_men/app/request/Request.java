@@ -81,7 +81,7 @@ public class Request implements FeedModellable<Request> {
     @Override
     public FeedModel<Request> getFeedModel() {
         return FeedModel.<Request>builder()
-                .description(Optional.of(description))
+                .description(description)
                 .resources(Optional.of(requiredResources))
                 .specialties(Optional.of(requiredSpecialties))
                 .modelled(this)

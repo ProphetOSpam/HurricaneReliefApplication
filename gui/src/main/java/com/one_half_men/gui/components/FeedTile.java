@@ -61,13 +61,11 @@ public class FeedTile<T> extends VBox {
 
     @FXML
     public void initialize() {
-        if (model.description.isPresent()) {
-            if (model.isTitle) {
-                description.setFont(Font.font(22));
-            }
-
-            description.setText(model.description.get());
+        if (model.isTitle) {
+            description.setFont(Font.font(22));
         }
+
+        description.setText(model.description);
 
         distance.setText(String.format("%.1f mi away", model.distance.getAsDouble()));
 
