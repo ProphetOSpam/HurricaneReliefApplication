@@ -43,6 +43,7 @@ public sealed interface Resource extends ToText {
         public int remaining();
     }
 
+    @Json
     @Data
     public static final class AnimalCapacity implements Resource, Capacity {
         int current;
@@ -79,6 +80,7 @@ public sealed interface Resource extends ToText {
         }
     }
 
+    @Json
     @Data
     public static final class HumanCapacity implements Resource, Capacity {
         int current;
@@ -115,6 +117,7 @@ public sealed interface Resource extends ToText {
         }
     }
 
+    @Json
     @Data
     public static final class MedicalStaff implements Resource {
         @Override
@@ -123,6 +126,7 @@ public sealed interface Resource extends ToText {
         }
     }
 
+    @Json
     @Data
     public static final class WheelchairAccessible implements Resource {
         @Override
@@ -131,6 +135,7 @@ public sealed interface Resource extends ToText {
         }
     }
 
+    @Json
     @Data
     public static final class Custom implements Resource {
         @NonNull
