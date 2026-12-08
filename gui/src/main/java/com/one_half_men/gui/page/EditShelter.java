@@ -61,7 +61,8 @@ public class EditShelter extends EditPage {
     public void initialize() {
         scrollPane.setFitToWidth(true);
 
-        makeListItemBeing(APP.getUser(shelter.getOwner()).getPerson(), owners);
+        var item = makeListItemBeing(APP.getUser(shelter.getOwner()).getPerson(), owners);
+        item.makeImmutable();
 
         loc.setText(shelter.getLocation().toText());
 
