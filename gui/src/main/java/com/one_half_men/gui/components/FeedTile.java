@@ -20,13 +20,16 @@ import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 
 public class FeedTile<T> extends VBox {
-    public FeedTile(FeedModel<T> model) {
+    public FeedTile(FeedModel<T> model, boolean editable) {
         this.model = model;
+        this.editable = editable;
 
         App.basicLoader(this, getClass().getResource("FeedTile.fxml"));
     }
 
     private final FeedModel<T> model;
+
+    private final boolean editable;
 
     @FXML
     private Text description;
@@ -120,6 +123,6 @@ public class FeedTile<T> extends VBox {
     @FXML
     public void onPressed() {
         // evil cast, please fix
-        App.setRoot(new EditRequest((Request) model.modelled, true));
+        App.setRoot(new EditRequest((Request) model.modelled, editable));
     }
 }
