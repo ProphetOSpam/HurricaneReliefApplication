@@ -2,6 +2,7 @@ package com.one_half_men.gui.page;
 
 import java.util.Set;
 
+import com.one_half_men.app.db.Key;
 import com.one_half_men.app.hurricane_application.HurricaneApplication;
 import com.one_half_men.app.models.FeedModellable;
 import com.one_half_men.app.shelter.Resource;
@@ -36,8 +37,10 @@ public class SheltersFeed extends Feed {
         };
 
         for (Shelter shelter : shelters) {
-            addToPane(shelter, mine);
-            addToPane(shelter, pub);
+            Key<Shelter> key = APP.createShelter(shelter);
+
+            addToPane(key, shelter, mine);
+            addToPane(key, shelter, pub);
         }
 
         // for (Key<Shelter> key : APP.getLoggedInUser().get().getOwnedShelters()) {

@@ -26,7 +26,8 @@ import javafx.scene.layout.VBox;
 public class EditRequest extends EditPage {
     private static final HurricaneApplication APP = HurricaneApplication.getInstance();
 
-    private final Request request;
+    private Key<Request> requestKey;
+    private Request request;
 
     @FXML
     protected Button participate;
@@ -37,10 +38,11 @@ public class EditRequest extends EditPage {
     @FXML
     protected Button newBeing;
 
-    public EditRequest(Request request, boolean editable) {
+    public EditRequest(Key<Request> requestKey, boolean editable) {
         super(editable);
 
-        this.request = request;
+        this.requestKey = requestKey;
+        this.request = APP.getRequest(requestKey);
 
         App.basicLoader(this, getClass().getResource("EditRequest.fxml"));
 

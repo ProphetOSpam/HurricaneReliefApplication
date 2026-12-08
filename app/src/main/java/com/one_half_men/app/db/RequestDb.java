@@ -34,7 +34,7 @@ public class RequestDb extends Database<Request> {
 
     public static RequestDb getInstance() {
         if (instance == null) {
-            instance = DataReader.readDatabase(type(), RequestDb::new, new File(Constants.SHELTER_DB));
+            instance = DataReader.readDatabase(type(), RequestDb::new, new File(Constants.REQUEST_DB));
         }
 
         return instance;

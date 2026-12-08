@@ -27,7 +27,7 @@ public class HurricaneDb extends Database<Hurricane> {
 
 	public static HurricaneDb getInstance() {
 		if (instance == null) {
-			instance = DataReader.readDatabase(type(), HurricaneDb::new, new File(Constants.SHELTER_DB));
+			instance = DataReader.readDatabase(type(), HurricaneDb::new, new File(Constants.HURRICANE_DB));
 		}
 
 		return instance;

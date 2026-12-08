@@ -1,6 +1,7 @@
 package com.one_half_men.gui.page;
 
 import com.gluonhq.charm.glisten.mvc.View;
+import com.one_half_men.app.db.Key;
 import com.one_half_men.app.models.FeedModellable;
 import com.one_half_men.gui.App;
 

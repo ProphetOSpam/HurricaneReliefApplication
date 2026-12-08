@@ -4,6 +4,7 @@ import java.util.Optional;
 
 import org.kordamp.ikonli.javafx.FontIcon;
 
+import com.one_half_men.app.db.Key;
 import com.one_half_men.app.models.FeedModel;
 import com.one_half_men.app.shelter.Resource;
 import com.one_half_men.app.user.Specialty;
@@ -20,14 +21,17 @@ import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 
 public class FeedTile<T> extends VBox {
-    public FeedTile(FeedModel<T> model, boolean editable) {
+    public FeedTile(Key<T> key, FeedModel<T> model, boolean editable) {
+        this.key = key;
         this.model = model;
         this.editable = editable;
 
         App.basicLoader(this, FeedTile.class.getResource("FeedTile.fxml"));
     }
 
-    protected final FeedModel<T> model;
+    private final Key<T> key;
+
+    private final FeedModel<T> model;
 
     protected final boolean editable;
 
