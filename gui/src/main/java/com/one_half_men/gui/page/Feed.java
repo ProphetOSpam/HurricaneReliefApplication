@@ -3,14 +3,13 @@ package com.one_half_men.gui.page;
 import com.gluonhq.charm.glisten.mvc.View;
 import com.one_half_men.app.models.FeedModellable;
 import com.one_half_men.gui.App;
-import com.one_half_men.gui.components.FeedTile;
 
 import javafx.fxml.FXML;
 import javafx.scene.layout.FlowPane;
 
-public class Feed extends View {
+public abstract class Feed extends View {
     public Feed() {
-        App.basicLoader(this, getClass().getResource("Feed.fxml"));
+        App.basicLoader(this, Feed.class.getResource("Feed.fxml"));
     }
 
     @FXML
@@ -19,7 +18,5 @@ public class Feed extends View {
     @FXML
     protected FlowPane pub;
 
-    protected <T> void addToPane(FeedModellable<T> modellable, FlowPane pane) {
-        pane.getChildren().add(new FeedTile<T>(modellable.getFeedModel(), pane == mine));
-    }
+    protected abstract <T> void addToPane(FeedModellable<T> modellable, FlowPane pane);
 }

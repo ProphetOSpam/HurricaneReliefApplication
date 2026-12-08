@@ -1,23 +1,28 @@
 package com.one_half_men.gui.page;
 
 import java.time.LocalDate;
-import java.util.Set;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 import com.one_half_men.app.being.Person;
 import com.one_half_men.app.being.PhoneNumber;
 import com.one_half_men.app.db.Key;
 import com.one_half_men.app.hurricane_application.HurricaneApplication;
 import com.one_half_men.app.location.Coordinates;
+import com.one_half_men.app.models.FeedModellable;
 import com.one_half_men.app.request.Request;
 import com.one_half_men.app.shelter.Resource;
 import com.one_half_men.app.user.Specialty;
 import com.one_half_men.app.user.User;
 import com.one_half_men.app.user.UserQuery;
+import com.one_half_men.gui.App;
+import com.one_half_men.gui.components.FeedTile;
 
 import javafx.fxml.FXML;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.FlowPane;
 
 public class RequestsFeed extends Feed {
     private static final HurricaneApplication APP = HurricaneApplication.getInstance();
@@ -64,5 +69,16 @@ public class RequestsFeed extends Feed {
         // Request request = APP.getRequest(key);
         // addToPane(request, mine);
         // }
+    }
+
+    @Override
+    protected <T> void addToPane(FeedModellable<T> modellable, FlowPane pane) {
+        pane.getChildren().add(new FeedTile<T>(modellable.getFeedModel(), pane == mine) {
+            @FXML
+            @Override
+            public void onPressed(MouseEvent event) {
+                App.setRoot(new EditRequest((Request) model.modelled, editable));
+            }
+        });
     }
 }

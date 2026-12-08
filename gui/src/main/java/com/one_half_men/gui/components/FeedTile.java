@@ -5,15 +5,15 @@ import java.util.Optional;
 import org.kordamp.ikonli.javafx.FontIcon;
 
 import com.one_half_men.app.models.FeedModel;
-import com.one_half_men.app.request.Request;
 import com.one_half_men.app.shelter.Resource;
 import com.one_half_men.app.user.Specialty;
 import com.one_half_men.gui.App;
-import com.one_half_men.gui.page.EditRequest;
 
 import io.github.palexdev.materialfx.controls.MFXButton;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
 import javafx.scene.control.ContentDisplay;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
@@ -24,12 +24,15 @@ public class FeedTile<T> extends VBox {
         this.model = model;
         this.editable = editable;
 
-        App.basicLoader(this, getClass().getResource("FeedTile.fxml"));
+        App.basicLoader(this, FeedTile.class.getResource("FeedTile.fxml"));
     }
 
-    private final FeedModel<T> model;
+    protected final FeedModel<T> model;
 
-    private final boolean editable;
+    protected final boolean editable;
+
+    @FXML
+    private Node root;
 
     @FXML
     private Text description;
@@ -121,8 +124,6 @@ public class FeedTile<T> extends VBox {
     }
 
     @FXML
-    public void onPressed() {
-        // evil cast, please fix
-        App.setRoot(new EditRequest((Request) model.modelled, editable));
+    protected void onPressed(MouseEvent event) {
     }
 }
