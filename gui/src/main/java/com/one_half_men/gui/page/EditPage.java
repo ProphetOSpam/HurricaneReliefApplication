@@ -22,6 +22,8 @@ public abstract class EditPage extends VBox {
 
     protected final Popup popup = new Popup();
 
+    protected final boolean editable;
+
     protected void popup(Node node) {
         popup.getContent().add(node);
 
@@ -29,6 +31,12 @@ public abstract class EditPage extends VBox {
     }
 
     public EditPage() {
+        this(true);
+    }
+
+    public EditPage(boolean editable) {
+        this.editable = editable;
+
         popup.setX(0);
         popup.setY(0);
     }
@@ -42,12 +50,12 @@ public abstract class EditPage extends VBox {
                 ListItem<Resource> self = this;
 
                 // popup(new EditAid(being) {
-                //     @FXML
-                //     public void onClose() {
-                //         self.setInternal(get());
-                //         popup.getContent().removeFirst();
-                //         popup.hide();
-                //     }
+                // @FXML
+                // public void onClose() {
+                // self.setInternal(get());
+                // popup.getContent().removeFirst();
+                // popup.hide();
+                // }
                 // });
             }
 
@@ -57,6 +65,10 @@ public abstract class EditPage extends VBox {
                 pane.getChildren().remove(this);
             }
         };
+
+        if (!editable) {
+            item.makeImmutable();
+        }
 
         pane.getChildren().add(item);
 
@@ -88,6 +100,10 @@ public abstract class EditPage extends VBox {
             }
         };
 
+        if (!editable) {
+            item.makeImmutable();
+        }
+
         pane.getChildren().add(item);
 
         return item;
@@ -117,6 +133,10 @@ public abstract class EditPage extends VBox {
             }
         };
 
+        if (!editable) {
+            item.makeImmutable();
+        }
+
         pane.getChildren().add(item);
 
         return item;
@@ -132,7 +152,11 @@ public abstract class EditPage extends VBox {
             }
         };
 
-        item.makeDeleteOnly();
+        if (!editable) {
+            item.makeImmutable();
+        } else {
+            item.makeDeleteOnly();
+        }
 
         pane.getChildren().add(item);
 

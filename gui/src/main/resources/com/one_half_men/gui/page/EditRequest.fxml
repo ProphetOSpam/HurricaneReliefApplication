@@ -44,7 +44,7 @@
                            </rowConstraints>
                            <children>
                               <Label text="People &amp; Animals" />
-                              <Button onAction="#newBeing" mnemonicParsing="false" text="New" GridPane.columnIndex="1">
+                              <Button fx:id="newBeing" mnemonicParsing="false" text="New" GridPane.columnIndex="1">
                                  <graphic>
                                     <FontIcon iconLiteral="mdi2p-plus" />
                                  </graphic>
@@ -67,7 +67,7 @@
                            </rowConstraints>
                            <children>
                               <Label text="Aid Requested" />
-                              <Button onAction="#newAid" mnemonicParsing="false" text="New" GridPane.columnIndex="1">
+                              <Button fx:id="newAid" mnemonicParsing="false" text="New" GridPane.columnIndex="1">
                                  <graphic>
                                     <FontIcon iconLiteral="mdi2p-plus" />
                                  </graphic>

@@ -120,6 +120,6 @@ public class FeedTile<T> extends VBox {
     @FXML
     public void onPressed() {
         // evil cast, please fix
-        App.setRoot(new EditRequest((Request) model.modelled));
+        App.setRoot(new EditRequest((Request) model.modelled, true));
     }
 }

@@ -11,6 +11,7 @@ import com.one_half_men.app.request.Request;
 import com.one_half_men.app.shelter.Resource;
 import com.one_half_men.app.user.User;
 import com.one_half_men.gui.App;
+import com.one_half_men.gui.Util;
 import com.one_half_men.gui.components.EditLocation;
 import com.one_half_men.gui.components.ListItem;
 
@@ -26,10 +27,26 @@ public class EditRequest extends EditPage {
 
     private final Request request;
 
-    public EditRequest(Request request) {
+    @FXML 
+    protected Button newAid;
+
+    @FXML 
+    protected Button newBeing;
+
+    public EditRequest(Request request, boolean editable) {
+        super(editable);
+
         this.request = request;
 
         App.basicLoader(this, getClass().getResource("EditRequest.fxml"));
+
+        if (!editable) {
+            Util.disableNode(newAid);
+            Util.disableNode(newBeing);
+        } else {
+            newAid.setOnAction(event -> makeListItemAid(null, aidRequested));
+            newBeing.setOnAction(event -> makeListItemBeing(null, peopleAndAnimals));
+        }
     }
 
     @FXML
@@ -73,6 +90,9 @@ public class EditRequest extends EditPage {
 
     @FXML
     public void onLocationPressed() {
+        if (!editable)
+            return;
+
         EditLocation screen = new EditLocation(location) {
             @FXML
             public void onClose() {
@@ -86,16 +106,6 @@ public class EditRequest extends EditPage {
         popup.getContent().add(screen);
 
         popup.show(getScene().getWindow());
-    }
-
-    @FXML
-    public void newBeing() {
-        makeListItemBeing(null, peopleAndAnimals);
-    }
-
-    @FXML
-    public void newAid() {
-        makeListItemAid(null, aidRequested);
     }
 
     @SuppressWarnings("unchecked")
