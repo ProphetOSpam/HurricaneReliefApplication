@@ -100,8 +100,14 @@ public class EditRequest extends EditPage {
     public void initialize() {
         scrollPane.setFitToWidth(true);
 
-        description.setText(request.getDescription());
-        loc.setText(request.getLocation().toText());
+        if (request.getDescription() != null) {
+            description.setText(request.getDescription());
+        }
+
+        if (request.getLocation() != null) {
+            loc.setText(request.getLocation().toText());
+            location = request.getLocation();
+        }
 
         for (Being being : request.getBeings()) {
             makeListItemBeing(being, peopleAndAnimals);
