@@ -16,13 +16,14 @@ import lombok.Getter;
 public class ListItem<T> extends GridPane {
     private Function<T, String> toString;
 
-    public ListItem() {
+    public ListItem(Function<T, String> toString) {
+        this.toString = toString;
+
         App.basicLoader(this, ListItem.class.getResource("ListItem.fxml"));
     }
 
     public ListItem(T internal, Function<T, String> toString) {
-        this();
-        this.toString = toString;
+        this(toString);
         setInternal(internal);
     }
 
@@ -51,7 +52,7 @@ public class ListItem<T> extends GridPane {
 
     public void setInternal(T internal) {
         this.internal = internal;
-        name.setText(toString.apply(internal));
+        name.setText(internal != null ? toString.apply(internal) : "");
     }
 
     @FXML

@@ -1,12 +1,13 @@
 package com.one_half_men.gui.page;
 
+import com.one_half_men.app.ToText;
 import com.one_half_men.app.being.Being;
 import com.one_half_men.app.db.Key;
 import com.one_half_men.app.hurricane_application.HurricaneApplication;
 import com.one_half_men.app.shelter.Resource;
 import com.one_half_men.app.user.User;
-import com.one_half_men.gui.components.ListItem;
 import com.one_half_men.gui.components.EditBeing;
+import com.one_half_men.gui.components.ListItem;
 
 import javafx.fxml.FXML;
 import javafx.scene.Node;
@@ -30,7 +31,37 @@ public abstract class EditPage extends VBox {
         popup.setY(0);
     }
 
-    protected ListItem<Being> makeListItem(Being being, Pane pane) {
+    protected ListItem<Resource> makeListItemAid(Resource aid, Pane pane) {
+        ListItem<Resource> item = new ListItem<Resource>(aid, ToText::toText) {
+            @Override
+            @FXML
+            public void onEdit() {
+                // This is stupid
+                ListItem<Resource> self = this;
+
+                // popup(new EditAid(being) {
+                //     @FXML
+                //     public void onClose() {
+                //         self.setInternal(get());
+                //         popup.getContent().removeFirst();
+                //         popup.hide();
+                //     }
+                // });
+            }
+
+            @Override
+            @FXML
+            public void onDelete() {
+                pane.getChildren().remove(this);
+            }
+        };
+
+        pane.getChildren().add(item);
+
+        return item;
+    }
+
+    protected ListItem<Being> makeListItemBeing(Being being, Pane pane) {
         ListItem<Being> item = new ListItem<Being>(being, Being::toText) {
             @Override
             @FXML
@@ -60,7 +91,7 @@ public abstract class EditPage extends VBox {
         return item;
     }
 
-    protected ListItem<Resource> makeListItem(Resource resource, Pane pane) {
+    protected ListItem<Resource> makeListItemResource(Resource resource, Pane pane) {
         ListItem<Resource> item = new ListItem<Resource>(resource, Resource::toText) {
             @Override
             @FXML
@@ -90,7 +121,7 @@ public abstract class EditPage extends VBox {
         return item;
     }
 
-    protected ListItem<Key<User>> makeListItem(Key<User> key, Pane pane) {
+    protected ListItem<Key<User>> makeListItemUser(Key<User> key, Pane pane) {
         User user = APP.getUser(key);
         ListItem<Key<User>> item = new ListItem<Key<User>>(key, u -> user.getUsername()) {
             @Override

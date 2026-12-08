@@ -11,15 +11,14 @@ import com.one_half_men.app.request.Request;
 import com.one_half_men.app.shelter.Resource;
 import com.one_half_men.app.user.User;
 import com.one_half_men.gui.App;
-import com.one_half_men.gui.components.ListItem;
 import com.one_half_men.gui.components.EditLocation;
-import com.one_half_men.gui.components.EditBeing;
+import com.one_half_men.gui.components.ListItem;
 
 import javafx.fxml.FXML;
-import javafx.scene.layout.VBox;
 import javafx.scene.control.Button;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextArea;
+import javafx.scene.layout.VBox;
 
 // Probably needs abstraction, as editShelter is very similar
 public class EditRequest extends EditPage {
@@ -60,15 +59,15 @@ public class EditRequest extends EditPage {
         loc.setText(request.getLocation().toText());
 
         for (Being being : request.getBeings()) {
-            makeListItem(being, peopleAndAnimals);
+            makeListItemBeing(being, peopleAndAnimals);
         }
 
         for (Resource resource : request.getRequiredResources()) {
-            makeListItem(resource, aidRequested);
+            makeListItemResource(resource, aidRequested);
         }
 
         for (Key<User> key : request.getParticipants()) {
-            makeListItem(key, externalParticipants);
+            makeListItemUser(key, externalParticipants);
         }
     }
 
@@ -91,10 +90,12 @@ public class EditRequest extends EditPage {
 
     @FXML
     public void newBeing() {
+        makeListItemBeing(null, peopleAndAnimals);
     }
 
     @FXML
     public void newAid() {
+        makeListItemAid(null, aidRequested);
     }
 
     @SuppressWarnings("unchecked")
