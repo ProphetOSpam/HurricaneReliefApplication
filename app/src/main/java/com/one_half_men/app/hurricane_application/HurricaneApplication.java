@@ -24,6 +24,7 @@ import com.one_half_men.app.json.DataWriter;
 import com.one_half_men.app.request.CloseReason;
 import com.one_half_men.app.request.Request;
 import com.one_half_men.app.request.RequestQuery;
+import com.one_half_men.app.shelter.Resource;
 import com.one_half_men.app.shelter.Shelter;
 import com.one_half_men.app.shelter.ShelterQuery;
 import com.one_half_men.app.user.Authentication;
@@ -225,5 +226,8 @@ public class HurricaneApplication {
 
     public void write() {
         DataWriter.writeDatabase(UserDb.type(), userDb, new File(Constants.USER_DB));
+        DataWriter.writeDatabase(HurricaneDb.type(), hurricaneDb, new File(Constants.HURRICANE_DB));
+        DataWriter.writeDatabase(ShelterDb.type(), shelterDb, new File(Constants.SHELTER_DB));
+        DataWriter.writeDatabase(RequestDb.type(), requestDb, new File(Constants.REQUEST_DB));
     }
 }
