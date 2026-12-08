@@ -114,7 +114,7 @@ public class EditLocation extends EditScreen<EditLocation.Modes> {
 
     private final Modes.CoordinatesMode coordinatesMode;
 
-    public EditLocation(Location location) {
+    public EditLocation() {
         super();
 
         title.setText("Location");
@@ -131,7 +131,15 @@ public class EditLocation extends EditScreen<EditLocation.Modes> {
             buttonRow.getChildren().add(m.swapToButton());
             m.disable();
         }
+    }
 
+    public EditLocation(Location location) {
+        this();
+
+        load(location);
+    }
+
+    public void load(Location location) {
         switch (location) {
             case Coordinates coordinates -> {
                 coordinatesMode.load(coordinates);

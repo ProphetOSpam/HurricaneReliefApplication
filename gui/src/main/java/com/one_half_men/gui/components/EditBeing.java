@@ -180,11 +180,11 @@ public class EditBeing extends EditScreen<EditBeing.Modes> {
         }
     }
 
-    private final Modes.AnimalMode animalMode;
+    protected final Modes.AnimalMode animalMode;
 
-    private final Modes.PersonMode personMode;
+    protected final Modes.PersonMode personMode;
 
-    public EditBeing(Being being) {
+    public EditBeing() {
         super();
 
         title.setText("Being");
@@ -197,7 +197,15 @@ public class EditBeing extends EditScreen<EditBeing.Modes> {
         for (var m : modes) {
             buttonRow.getChildren().add(m.swapToButton());
         }
+    }
 
+    public EditBeing(Being being) {
+        this();
+
+        load(being);
+    }
+
+    public void load(Being being) {
         switch (being) {
             case Animal animal -> {
                 animalMode.load(animal);

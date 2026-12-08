@@ -30,6 +30,6 @@
       </VBox>
    </center>
    <bottom>
-      <Button mnemonicParsing="false" onAction="#onClose" text="Close" BorderPane.alignment="CENTER" />
+      <Button fx:id="close" mnemonicParsing="false" onAction="#onClose" text="Close" BorderPane.alignment="CENTER" />
    </bottom>
 </fx:root>
