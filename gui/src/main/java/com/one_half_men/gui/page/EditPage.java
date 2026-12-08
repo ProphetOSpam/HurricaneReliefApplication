@@ -85,8 +85,13 @@ public abstract class EditPage extends BorderPane {
 
                 popup(new EditBeing(being) {
                     @FXML
-                    public void onClose() {
+                    public void onSave() {
                         item.setInternal(get());
+                        onClose();
+                    }
+
+                    @FXML
+                    public void onClose() {
                         popup.getContent().removeFirst();
                         popup.hide();
                     }
@@ -118,8 +123,13 @@ public abstract class EditPage extends BorderPane {
 
                 popup(new EditAid(getInternal()) {
                     @FXML
-                    public void onClose() {
+                    public void onSave() {
                         item.setInternal(get());
+                        onClose();
+                    }
+
+                    @FXML
+                    public void onClose() {
                         popup.getContent().removeFirst();
                         popup.hide();
                     }

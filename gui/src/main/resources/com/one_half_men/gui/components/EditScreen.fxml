@@ -30,6 +30,11 @@
       </VBox>
    </center>
    <bottom>
-      <Button fx:id="close" mnemonicParsing="false" onAction="#onClose" text="Close" BorderPane.alignment="CENTER" />
+      <HBox alignment="CENTER" BorderPane.alignment="CENTER">
+         <children>
+            <Button fx:id="close" mnemonicParsing="false" onAction="#onClose" text="Close" />
+            <Button fx:id="save" mnemonicParsing="false" onAction="#onSave" text="Save" />
+         </children>
+      </HBox>
    </bottom>
 </fx:root>

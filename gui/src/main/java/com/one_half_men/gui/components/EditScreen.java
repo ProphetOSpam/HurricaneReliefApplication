@@ -44,6 +44,9 @@ public abstract class EditScreen<T extends EditScreen.Mode> extends MFXGenericDi
     @FXML
     protected Button close;
 
+    @FXML
+    protected Button save;
+
     protected void switchTo(T mode) {
         for (T m : modes) {
             m.disable();
@@ -60,5 +63,9 @@ public abstract class EditScreen<T extends EditScreen.Mode> extends MFXGenericDi
 
     @FXML
     public void onClose() {
+    }
+
+    @FXML
+    public void onSave() {
     }
 }

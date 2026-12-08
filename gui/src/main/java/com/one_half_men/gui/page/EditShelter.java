@@ -77,9 +77,14 @@ public class EditShelter extends EditPage {
 
         EditLocation screen = new EditLocation(location) {
             @FXML
-            public void onClose() {
+            public void onSave() {
                 location = get();
                 loc.setText(location.toText());
+                onClose();
+            }
+
+            @FXML
+            public void onClose() {
                 popup.getContent().removeFirst();
                 popup.hide();
             }
